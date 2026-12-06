@@ -82,12 +82,13 @@ summary{cursor:pointer}.tip summary{color:var(--card);font-weight:700}
 .row .rt2{flex:1;min-width:200px}.row{padding:10px 12px}h2#sensei{scroll-margin-top:72px}.sc{outline:3px solid transparent;outline-offset:2px}.sc.hl{animation:hlf .6s ease-in-out 3}
 @keyframes hlf{0%,100%{outline-color:transparent}50%{outline-color:var(--gold)}}
 .modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:20;padding:16px}.mbox{background:#1d2a5c;color:var(--card);border-radius:14px;padding:20px;max-width:460px;line-height:1.5;box-shadow:0 10px 40px #000a}.mbox h3{margin-bottom:8px}.mbox p{margin-bottom:8px}.mb{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.bkd{margin:0 0 14px}
-</style></head><body>
+#vsel{width:100%;padding:10px;border-radius:8px;background:#fff;color:var(--ink);font-size:.95rem}.sel{outline:2px solid var(--gold);outline-offset:1px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips .gh{margin:0;background:#ffffff10;border-radius:10px;padding:8px 12px}label.pill input{margin-right:6px}</style></head><body>
 <header>
 <button class="logo" onclick="home()" aria-label="Domů"><b>Aa</b><span>English Practice</span></button>
 <div class="lv"><small><span id="lvt"></span><span id="lvx"></span></small><div class="bar"><i id="lvb"></i></div></div>
 <div class="pill" id="stk"></div>
 <button class="pill" onclick="srch()">🔍 Hledat</button>
+<button class="pill" onclick="voiceUI()" title="Výběr hlasu a rychlosti">🎙 Hlas</button>
 <button class="pill" id="snd" onclick="tg('snd')" title="Zvuk výslovnosti"></button>
 <button class="pill" id="ipb" onclick="tg('ipa')" title="Výslovnost v IPA nad slovy"></button>
 <button class="pill" id="trb" onclick="tg('tr')" title="Český přepis výslovnosti nad slovy"></button>
@@ -100,7 +101,7 @@ const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
 const nz=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 let S={xp:0,streak:0,last:'',m:{},er:{},t:{},best:{},rc:[],day:{d:'',n:0},snd:true,ipa:true,tr:true};
 try{Object.assign(S,JSON.parse(localStorage.getItem('english-dojo')||'{}'))}catch(e){}
-S.sk=S.sk||{};S.m=S.m||{};S.er=S.er||{};S.t=S.t||{};S.best=S.best||{};S.rc=S.rc||[];S.day=S.day||{d:'',n:0};if(S.ipa===undefined)S.ipa=true;
+S.sk=S.sk||{};S.sp=S.sp||{};S.m=S.m||{};S.er=S.er||{};S.t=S.t||{};S.best=S.best||{};S.rc=S.rc||[];S.day=S.day||{d:'',n:0};if(S.ipa===undefined)S.ipa=true;
 const save=()=>{try{localStorage.setItem('english-dojo',JSON.stringify(S))}catch(e){}};
 (function(){for(const key in S.sk){const p=S.sk[key];if(p&&typeof p==='object'){for(const id in p)if(S.m[id]===4){if(p[id]>0)S.m[id]=p[id];else delete S.m[id]}S.sk[key]=1}}})();
 
@@ -367,7 +368,7 @@ eat|jíst|||dine>;munch>;consume>;devour>;gobble>;snack=svačit`]
 ['contr','✂️','Zkracování slov','Z „I am going to“ se stane „I’ma“. Nahoře plná forma, dole rychlá mluva. „I’ma“ se čte doslova „ama“ (bez j).','a',[
 ['Řetěz: going to','Čím rychleji mluvíš, tím víc se zkracuje: going to → gonna → gon’. I’ma se čte „ama“.',`I am going to|I'm going to|ajm gouin tu|aɪm ˈɡoʊɪŋ tuː
 I'm going to|I'm gonna|ajm gánä|aɪm ˈɡɑːnə
-I'm gonna|I'ma|ama|ˈɑːmə||ama
+I'm gonna|I'ma|ama|ˈɑːmə||IMA
 going to|gonna|gánä|ˈɡɑːnə
 gonna|gon'|gon|ɡɑːn`],
 ['Slité dvojice','want to → wanna, have to → hafta… Hovorově, ve slušném psaní ne.',`want to|wanna|vánä|ˈwɑːnə
@@ -468,7 +469,7 @@ W[k]={k,ic,n,d,sp,gram:gr,syn:flag==='syn',intro:intro||'',pf:pf||(sp==='a'?['Ja
 W.net.pf=W.abbr.pf=['Co to znamená?','Jak to napíšu zkratkou?'];
 const ORD=Object.keys(W),all=()=>ORD.flatMap(k=>W[k].items);
 const sels={};ORD.forEach(k=>sels[k]=new Set([0]));
-const face=it=>W[it.k].sp==='a'?it.a:it.q,voice=it=>W[it.k].gram?it.q.replace(/\s*\([^)]*\)/g,'').replace('___',it.a.split(' / ')[0]):it.say||face(it);
+const face=it=>W[it.k].sp==='a'?it.a:it.q,voice=it=>W[it.k].gram?it.q.replace(/\s*\([^)]*\)/g,'').replace('___',it.a.split(' / ')[0]):(it.say==='IMA'?(S.ima||'ahma'):it.say)||face(it);
 const pron=(it,sk)=>{const l=[];if(S.ipa&&it.ipa)l.push('/'+esc(it.ipa)+'/');if(S.tr&&it.r&&it.r!==sk)l.push(esc(it.r));return l.join('<br>')};
 const dsp=(it,t,sk)=>{const p=t===face(it)?pron(it,sk):'';return p?`<ruby>${esc(t)}<rt>${p}</rt></ruby>`:esc(t)};
 const pinl=it=>[S.ipa&&it.ipa?'/'+esc(it.ipa)+'/':'',S.tr&&it.r?esc(it.r):''].filter(Boolean).join(' · ');
@@ -491,7 +492,6 @@ function tg(k){S[k]=!S[k];save();hud();refresh()}
 function refresh(){if(G&&!G.over&&!G.done)drawQ(true);else if(PAGE==='w')drawGrps();else if(PAGE==='s')sres();if(LD&&$('#det'))det(LD[0],LD[1],1)}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 const ttsOK=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
-function speak(t,slow){if(!S.snd||!ttsOK())return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().filter(x=>/^en[-_]US/i.test(x.lang));u.lang='en-US';if(v.length)u.voice=v.find(x=>x.localService)||v[0];u.rate=slow?.55:.9;speechSynthesis.speak(u)}catch(e){}}
 const spk=(k,i,slow)=>speak(voice(W[k].items[i]),slow);
 function stopT(){if(G&&G.tm)clearInterval(G.tm);if(ttsOK())speechSynthesis.cancel()}
 
@@ -499,6 +499,7 @@ function stopT(){if(G&&G.tm)clearInterval(G.tm);if(ttsOK())speechSynthesis.cance
 const PH=[['Fáze 1 · Výslovnost a základy',['abc','pron','basics']],['Fáze 2 · Slova a stavba vět',['gram','vocab','homo','syn']],['Fáze 3 · Mluvená angličtina',['contr','fluent','net','abbr']]];
 function home(){stopT();G=null;curW=null;LD=null;PAGE='h';
 const k0=ORD.find(k=>pctN(k)<70),d=dd().n,A=all(),nd=A.filter(due).length,nw=A.filter(weak).length,tot=A.length,kn=A.filter(i=>(S.m[i.id]||0)>=3).length,wip=A.filter(i=>{const m=S.m[i.id]||0;return m>0&&m<3}).length;
+const spn=A.filter(i=>spElig(i)&&(S.m[i.id]||0)>=2&&(S.sp[i.id]||0)<2).length,spe=A.filter(spElig),spk=spe.filter(i=>(S.sp[i.id]||0)>=3).length;
 const rc=S.rc.slice(-20),acc=rc.length>=8?rc.reduce((a,b)=>a+b,0)/rc.length:null,ap=acc===null?'':Math.round(acc*100);
 const R=[];
 if(nd)R.push([`🔁 Opakování: ${nd} položek`,`Proč: ${nd} položek už přeskočilo svůj čas opakování. Teď je oprášit je nejlevnější.`,`start('all','review')`]);
@@ -508,6 +509,7 @@ if(acc!==null&&acc<.5)R.push(['Zpomal a zpevni základ',`Proč: z posledních ${
 else R.push([`${w.ic} Pokračuj: ${w.n}`,`Proč: zvládáš ${pctN(k0)} %, cíl je 70 %. Nejslabší část je ${w.groups[g]} (${gavg(k0,g)} %).`,`sels['${k0}']=new Set([${g}]);start('${k0}')`]);
 if(acc!==null&&acc>.9)R.push(['⏱ Zkus režim na čas',`Proč: posledních ${rc.length} odpovědí jsi trefil na ${ap} %. Čas tě přinutí odpovídat rychle.`,`start('${k0}','time')`])}
 else R.push(['🏆 Všechna témata nad 70 %',`Proč: máš splněno. Zkus režim na čas a dolaď slabé skupiny.`,`start('${ORD[rnd(ORD.length)]}','time')`]);
+if(ttsOK())R.push(spn>=5?[`✍️ Spelling: ${spn} slov`,`Proč: ${spn} slov už umíš poznat, ale ještě je neumíš napsat po sluchu. Psaní je zpevní.`,`spellRec()`]:['✍️ Spelling','Proč: slyšíš slovo a píšeš ho, což nejvíc zpevní pravopis. Témata si vybereš sám.',`openSpell()`]);
 if(S.snd&&ttsOK())R.push(['🎧 Poslech a diktát',`Proč: slovo, které umíš napsat, ještě nemusíš poznat po sluchu. Procvič ucho.`,`start('${k0&&!W[k0].syn?k0:'pron'}','listen')`]);
 const msg=(acc!==null&&acc<.5?'Poslední kola byla těžká. Vrátíme se o krok zpět a zpevníme základ. ':acc!==null&&acc>.9?'Poslední kola šla skvěle, můžeš přitvrdit. ':'Jde to dobře, drž tempo. ')+(d>=20?'Denní cíl máš hotový. ':`Do denního cíle ti zbývá ${20-d} odpovědí. `)+'Rady vycházejí z tvých posledních odpovědí, chyb, opakování a typů úloh.';
 $('#app').innerHTML=`<h1>Angličtina, jak se opravdu mluví.</h1><p class="sub">Hraj kola po deseti otázkách, sbírej XP a postupuj cestou od abecedy až po gonna a nvm. Ke každému slovu si nahoře zapneš zvuk, IPA i český přepis.</p>
@@ -517,7 +519,7 @@ $('#app').innerHTML=`<h1>Angličtina, jak se opravdu mluví.</h1><p class="sub">
 <div class="stats"><div class="stat"><b>${kn}</b> / ${tot}<span>položek už zvládáš</span></div><div class="stat"><b>${wip}</b> / ${tot}<span>rozpracováno</span></div><div class="stat"><span>🎯 Denní cíl: <b>${Math.min(d,20)}</b>/20</span><div class="bar" style="margin-top:10px"><i style="width:${Math.min(100,d*5)}%"></i></div></div></div>
 <button class="play wide" onclick="goRec()">⬇ Doporučené lekce</button>
 <h2>Tvoje cesta</h2>${PH.map(([t,ks])=>`<div class="ph">${t}</div>${ks.map(k=>{const w=W[k],sk=w.groups.every((_,g)=>S.sk[k+':'+g]);return`<div class="row ${k===k0?'cur':''}"><span class="ri">${w.ic}</span><span class="rt2"><span>${esc(w.n)} · ${pct(k)} %${S.best[k]?' · ⏱ '+S.best[k]:''}</span><span class="bar"><i style="width:${pct(k)}%"></i></span></span>${k===k0?`<button class="ghost" onclick="advance('${k}')">Jsem připravený, jdu dál</button>`:sk?`<button class="ghost" onclick="unadvance('${k}')">přeskočeno, vrátit</button>`:''}</div>`}).join('')}`).join('')}
-<h2 id="sensei">Trenér radí</h2><p class="sub">${esc(msg)}</p>${R.slice(0,5).map(r=>`<button class="sc" onclick="${r[2]}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></button>`).join('')}<h2>Témata</h2><div class="worlds">${ORD.map(k=>{const w=W[k];return`<button class="world" onclick="openW('${k}')"><div class="ic">${w.ic}</div><h3>${w.n}</h3><p>${esc(w.d)}</p><div class="bar"><i style="width:${pct(k)}%"></i></div><em>${pct(k)} % zvládnuto · ${w.items.length} položek${S.best[k]?' · rekord ⏱ '+S.best[k]:''}</em></button>`}).join('')}</div>`;hud()}
+<h2 id="sensei">Trenér radí</h2><p class="sub">${esc(msg)}</p>${R.slice(0,6).map(r=>`<button class="sc" onclick="${r[2]}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></button>`).join('')}<h2>Témata</h2><div class="worlds">${ORD.map(k=>{const w=W[k];return`<button class="world" onclick="openW('${k}')"><div class="ic">${w.ic}</div><h3>${w.n}</h3><p>${esc(w.d)}</p><div class="bar"><i style="width:${pct(k)}%"></i></div><em>${pct(k)} % zvládnuto · ${w.items.length} položek${S.best[k]?' · rekord ⏱ '+S.best[k]:''}</em></button>`}).join('')}<button class="world" onclick="openSpell()"><div class="ic">✍️</div><h3>Spelling</h3><p>Slyšíš slovo a píšeš ho. Sám si vybereš, z jakých témat se berou slova.</p><div class="bar"><i style="width:${Math.round(100*spk/spe.length)}%"></i></div><em>${Math.round(100*spk/spe.length)} % slov umíš napsat · ${spe.length} slov</em></button></div>`;hud()}
 function unadvance(k){W[k].groups.forEach((_,g)=>skipG(k,g,false,1));toast('Vráceno k učení');home()}
 function goRec(){document.getElementById('sensei').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{const c=document.querySelectorAll('.sc');c.forEach(x=>{x.classList.remove('hl');void x.offsetWidth;x.classList.add('hl')});setTimeout(()=>c.forEach(x=>x.classList.remove('hl')),2000)},650)}
 function advance(k){W[k].groups.forEach((_,g)=>skipG(k,g,true,1));toast('Posouvám tě dál v doporučeních. Postup se nemění.');home()}
@@ -553,8 +555,8 @@ if(tm)G.tm=setInterval(tick,250);next()}
 const mult=()=>Math.min(5,1+Math.floor(G.combo/3));
 const hs=()=>`⏱ ${Math.max(0,Math.ceil(G.left))} s · ×${mult()} · ${G.score}`;
 function tick(){if(!G||G.over)return;G.left-=.25;const e=$('#tm');if(e)e.textContent=hs();const b=$('#tb');if(b)b.style.width=Math.max(0,G.left)/.6+'%';if(G.left<=0)end()}
-function pickItem(){let p=G.pool.length>1?G.pool.filter(i=>i!==G.last):G.pool;const wt=p.map(i=>6-(S.m[i.id]||0));let r=Math.random()*wt.reduce((a,b)=>a+b,0);for(let i=0;i<p.length;i++){r-=wt[i];if(r<=0)return p[i]}return p[0]}
-function mkQ(it){const w=W[it.k],tm=G.mode==='time';if(w.syn)return{it,kd:'syn'};
+function pickItem(){let p=G.pool.length>1?G.pool.filter(i=>i!==G.last):G.pool;const wt=p.map(i=>6-((G.mode==='spell'?S.sp:S.m)[i.id]||0));let r=Math.random()*wt.reduce((a,b)=>a+b,0);for(let i=0;i<p.length;i++){r-=wt[i];if(r<=0)return p[i]}return p[0]}
+function mkQ(it){const w=W[it.k],tm=G.mode==='time';if(G.mode==='spell')return{it,kd:'dict',P:'🎧',C:face(it),pr:'✍️ Napiš, co slyšíš',opts:[]};if(w.syn)return{it,kd:'syn'};
 const hear=ttsOK()&&S.snd;let ks;
 if(w.gram)ks=tm?['fillc']:['fill','fill','fill','fillc'];
 else if(tm)ks=['fwd','rev'].concat(hear?['listen']:[]);
@@ -572,15 +574,15 @@ return{it,kd,P,C,pr,opts}}
 function next(){if(!G||G.over)return;if(G.mode==='time'?G.left<=0:(G.n>=G.total||G.lives<=0))return end();const it=pickItem();G.last=it;G.n++;G.q=mkQ(it);G.done=false;drawQ()}
 function drawQ(keep){const q=G.q;if(q.kd==='syn')return drawSyn(keep);const it=q.it,tm=G.mode==='time',w=W[it.k],typed=['type','fwdT','dict','fill'].includes(q.kd),aud=q.kd==='listen'||q.kd==='dict',sp=!w.gram&&q.P===face(it)&&!aud;
 const big=aud?`<button class="qbig" onclick="speak(voice(G.q.it))" aria-label="Přehrát">🔊</button><button class="ghost" onclick="speak(voice(G.q.it),1)">🐢 pomalu</button>`:w.gram?`<div class="qbig" style="font-size:clamp(1.4rem,5vw,2.2rem)">${esc(q.P).replace('___','<u>&emsp;&emsp;&emsp;</u>')}</div><div class="sub" style="color:#5b5a6e;margin:0 auto 8px">${esc(it.cz)}</div>`:`<div class="qbig">${sp?dsp(it,q.P,q.C):esc(q.P)}</div>${sp?`<button class="ghost" onclick="speak(voice(G.q.it))">🔊</button>`:''}`;
-$('#app').innerHTML=`<div class="hud"><button class="ghost" onclick="stopT();${G.k==='all'?'home()':`openW('${G.k}')`}">✕</button><div class="bar"><i id="tb" style="width:${tm?Math.max(0,G.left)/.6:100*(G.n-1)/G.total}%"></i></div>${tm?`<div class="pill" id="tm">${hs()}</div>`:`<div class="hearts">${'♥'.repeat(G.lives)}<span style="opacity:.25">${'♥'.repeat(3-G.lives)}</span></div><div class="pill">×${G.combo}</div>`}</div>
-<div class="qcard"><div class="pr">${esc(q.pr)}${tm?'':` (${G.n}/${G.total})`}</div>${big}${typed?`<div><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Odpověď"><button class="ghost ap" onmousedown="event.preventDefault()" onclick="apos()" title="Vložit apostrof">'</button><button class="play" onclick="pickT()">OK</button></div>`:`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" onclick="pick(${i})">${esc(o)}</button>`).join('')}</div>`}<div class="fb" id="fb"></div></div>`;
+$('#app').innerHTML=`<div class="hud"><button class="ghost" onclick="stopT();${G.k==='all'?'home()':G.k==='spell'?'openSpell()':`openW('${G.k}')`}">✕</button><div class="bar"><i id="tb" style="width:${tm?Math.max(0,G.left)/.6:100*(G.n-1)/G.total}%"></i></div>${tm?`<div class="pill" id="tm">${hs()}</div>`:`<div class="hearts">${'♥'.repeat(G.lives)}<span style="opacity:.25">${'♥'.repeat(3-G.lives)}</span></div><div class="pill">×${G.combo}</div>`}</div>
+<div class="qcard"><div class="pr">${esc(q.pr)}${tm?'':` (${G.n}/${G.total})`}</div>${big}${typed?`<div><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Odpověď"><button class="ghost ap" onmousedown="event.preventDefault()" onclick="apos()" title="Vložit apostrof">'</button><button class="play" onclick="pickT()">OK</button>${G.mode==='spell'?'<button class="ghost" onclick="spHint()">💡 Nápověda</button>':''}</div>`:`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" onclick="pick(${i})">${esc(o)}</button>`).join('')}</div>`}<div class="fb" id="fb"></div></div>`;
 const ti=$('#ti');if(ti){ti.focus();ti.addEventListener('keydown',e=>{if(e.key==='Enter')pickT()})}
 if(!keep&&(aud||sp))setTimeout(()=>speak(voice(it)),250)}
 function pick(i){if(G.done)return;const q=G.q;document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.C)b.classList.add('ok');else if(j===i)b.classList.add('bad')});fin(q.opts[i]===q.C?'ok':'bad')}
 function pickT(){if(G.done)return;const el=$('#ti'),v=el.value.trim();if(!v)return;el.disabled=true;const r=chk(v,G.q);fin(r.r,r.n)}
 function fin(res,note){G.done=true;const it=G.q.it,w=W[it.k],tm=G.mode==='time',m=S.m[it.id]||0,l0=lvl();G.ans++;dd().n++;
-if(res==='ok'){const mu=tm?mult():1;S.m[it.id]=Math.min(5,m+1);S.t[it.id]=Date.now();delete S.er[it.id];G.ok++;G.combo++;const x=tm?5*mu:10+Math.min(G.combo,5)*2;G.xp+=x;S.xp+=x;if(tm)G.score+=10*mu;S.rc.push(1);if(G.combo===3)toast('🔥 Combo!')}
-else if(res==='bad'){S.m[it.id]=Math.max(0,m-1);S.er[it.id]=1;G.combo=0;S.rc.push(0);if(tm)G.left-=3;else G.lives--}
+if(res==='ok'){const mu=tm?mult():1;if(G.mode==='spell')S.sp[it.id]=Math.min(5,(S.sp[it.id]||0)+1);else{S.m[it.id]=Math.min(5,m+1);S.t[it.id]=Date.now();delete S.er[it.id]}G.ok++;G.combo++;const x=tm?5*mu:10+Math.min(G.combo,5)*2;G.xp+=x;S.xp+=x;if(tm)G.score+=10*mu;S.rc.push(1);if(G.combo===3)toast('🔥 Combo!')}
+else if(res==='bad'){if(G.mode==='spell')S.sp[it.id]=Math.max(0,(S.sp[it.id]||0)-1);else{S.m[it.id]=Math.max(0,m-1);S.er[it.id]=1}G.combo=0;S.rc.push(0);if(tm)G.left-=3;else G.lives--}
 else{G.close++;S.t[it.id]=Date.now()}
 S.rc=S.rc.slice(-20);save();hud();if(lvl()>l0)toast('⬆ Level '+lvl()+'!');speak(voice(it));
 const fb=$('#fb');fb.className='fb '+(res==='ok'?'g':res==='bad'?'b':'c');
@@ -594,7 +596,7 @@ const tm=G.mode==='time',bonus=!tm&&G.ans>=G.total&&G.ok>=G.total?20:0;S.xp+=bon
 let rec='';if(tm&&G.score>(S.best[G.k]||0)){S.best[G.k]=G.score;rec=' 🏅 Nový rekord!'}
 save();hud();const acc=G.ans?G.ok/G.ans:0;
 const adv=G.ans>=5?(acc<.5?'Šlo to hůř. Dej si pauzu, zkus 🎧 Poslech nebo se vrať k Opakování.':acc>=.9&&!tm?'Skvělé! Zkus ⏱ režim na čas.':''):'';
-$('#app').innerHTML=`<div class="sum"><div class="big">${tm?G.score+' b.':G.ok+'/'+G.ans}</div><p class="sub" style="margin:8px auto">${tm?'Čas vypršel.':G.lives<=0?'Došly ti životy, ale tak se člověk učí.':'Kolo hotovo!'}${rec} +${G.xp} XP${bonus?' (bonus za bezchybné kolo)':''}${G.close?` · ${G.close}× „dost blízko“ bez trestu`:''}</p>${adv?`<div class="tip">${adv}</div>`:''}<div class="tools" style="justify-content:center"><button class="play" onclick="start('${G.k}','${G.mode}')">Znovu</button><button class="ghost" onclick="${G.k==='all'?'home()':`openW('${G.k}')`}">Zpět</button></div></div>`}
+$('#app').innerHTML=`<div class="sum"><div class="big">${tm?G.score+' b.':G.ok+'/'+G.ans}</div><p class="sub" style="margin:8px auto">${tm?'Čas vypršel.':G.lives<=0?'Došly ti životy, ale tak se člověk učí.':'Kolo hotovo!'}${rec} +${G.xp} XP${bonus?' (bonus za bezchybné kolo)':''}${G.close?` · ${G.close}× „dost blízko“ bez trestu`:''}</p>${adv?`<div class="tip">${adv}</div>`:''}<div class="tools" style="justify-content:center"><button class="play" onclick="${G.k==='spell'?'spStart()':`start('${G.k}','${G.mode}')`}">Znovu</button><button class="ghost" onclick="${G.k==='all'?'home()':G.k==='spell'?'openSpell()':`openW('${G.k}')`}">Zpět</button></div></div>`}
 const lc=s=>String(s).toLowerCase().replace(/[’`´]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
 const sa=s=>s.replace(/^(a|an|the|to) (?=\S)/,'');
 function aposNote(c){const t=((c.match(/\S*'\S*/)||[''])[0]).replace(/[^A-Za-z']/g,'');let r='nahrazuje vynechané písmeno';
@@ -638,25 +640,26 @@ const miss=it.alt.filter(a=>a.ok&&!s.f.some(y=>y.w===lc(a.w))).map(a=>esc(a.w));
 G.synfb=`${res==='ok'?'✓ Skvěle!':res==='bad'?'Zatím nic z mého seznamu.':'Dobrý začátek!'} Našel jsi ${f} z ${tot}.${s.u.length?' Slova s „?“ nemám v seznamu, ale nemusí být špatně.':''}${miss.length?`<br>Ještě mohlo být: <b>${miss.join(', ')}</b>`:''}<br><button class="play next" id="nx" onclick="next()">${G.n>=G.total?'Výsledek':'Další →'}</button>`;
 drawSyn(true);const nx=$('#nx');if(nx)nx.focus()}
 const SAVE_V=2;
-const prog=()=>({xp:S.xp,streak:S.streak,last:S.last,m:S.m,er:S.er,t:S.t,best:S.best,rc:S.rc,day:S.day,sk:S.sk});
+const prog=()=>({xp:S.xp,streak:S.streak,last:S.last,m:S.m,er:S.er,t:S.t,best:S.best,sp:S.sp,rc:S.rc,day:S.day,sk:S.sk});
 function normSave(o){if(!o||typeof o!=='object')return null;let v=o.v||1;if(o.app&&o.data&&typeof o.data==='object'){v=o.v||2;o=o.data}
 if(!o.m||typeof o.m!=='object'||Array.isArray(o.m))return null;
 const num=(x,a,b)=>Math.max(a,Math.min(b,Math.round(+x)||0)),obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
-const m={},er={},t={},best={},sk={};
+const m={},er={},t={},best={},sk={},sp={};
 for(const id in obj(o.m))if(id.length<200){const n=num(o.m[id],0,5);if(n>0)m[id]=n}
 for(const id in obj(o.er))if(o.er[id]&&id.length<200)er[id]=1;
 for(const id in obj(o.t)){const n=+o.t[id];if(n>0&&isFinite(n))t[id]=n}
 for(const k in obj(o.best)){const n=+o.best[k];if(n>0&&isFinite(n))best[k]=n}
+for(const id in obj(o.sp)){const n=num(o.sp[id],0,5);if(n>0&&id.length<200)sp[id]=n}
 for(const k in obj(o.sk)){const p=o.sk[k];if(p&&typeof p==='object'){for(const id in p)if(m[id]===4){const n=num(p[id],0,5);if(n>0)m[id]=n;else delete m[id]}sk[k]=1}else if(p)sk[k]=1}
 const day=obj(o.day);
-return{xp:Math.max(0,+o.xp||0),streak:num(o.streak,0,99999),last:typeof o.last==='string'?o.last:'',m,er,t,best,sk,rc:(Array.isArray(o.rc)?o.rc:[]).map(x=>x?1:0).slice(-20),day:{d:typeof day.d==='string'?day.d:'',n:num(day.n,0,99999)},_v:v}}
+return{xp:Math.max(0,+o.xp||0),streak:num(o.streak,0,99999),last:typeof o.last==='string'?o.last:'',m,er,t,best,sp,sk,rc:(Array.isArray(o.rc)?o.rc:[]).map(x=>x?1:0).slice(-20),day:{d:typeof day.d==='string'?day.d:'',n:num(day.n,0,99999)},_v:v}}
 function parseSave(tx){tx=String(tx||'').replace(/^\uFEFF/,'').trim();let o=null;try{o=JSON.parse(tx)}catch(e){try{o=JSON.parse(decodeURIComponent(escape(atob(tx.replace(/\s/g,'')))))}catch(e2){}}return normSave(o)}
 function mergeSave(b){const m={...S.m},t={...S.t},er={...S.er};
 for(const id in b.m){const mb=b.m[id],ma=m[id]||0;if(mb>ma||(mb===ma&&(b.t[id]||0)>(t[id]||0))){m[id]=mb;if(b.t[id])t[id]=b.t[id];if(b.er[id])er[id]=1;else delete er[id]}}
 const lb=Date.parse(b.last)||0,la=Date.parse(S.last)||0;
 S.m=m;S.t=t;S.er=er;S.xp=Math.max(S.xp,b.xp);if(lb>la){S.last=b.last;S.streak=b.streak}else if(lb===la)S.streak=Math.max(S.streak,b.streak);
-for(const k in b.best)S.best[k]=Math.max(S.best[k]||0,b.best[k]);for(const k in b.sk)S.sk[k]=1}
-function replaceSave(b){S.xp=b.xp;S.streak=b.streak;S.last=b.last;S.m=b.m;S.er=b.er;S.t=b.t;S.best=b.best;S.rc=b.rc;S.day=b.day;S.sk=b.sk}
+for(const k in b.best)S.best[k]=Math.max(S.best[k]||0,b.best[k]);for(const k in b.sk)S.sk[k]=1;for(const id in b.sp)S.sp[id]=Math.max(S.sp[id]||0,b.sp[id])}
+function replaceSave(b){S.xp=b.xp;S.streak=b.streak;S.last=b.last;S.m=b.m;S.er=b.er;S.t=b.t;S.best=b.best;S.rc=b.rc;S.day=b.day;S.sk=b.sk;S.sp=b.sp}
 function modal(h){closeM();const d=document.createElement('div');d.className='modal';d.id='md';d.innerHTML=`<div class="mbox" role="dialog" aria-modal="true">${h}</div>`;document.body.appendChild(d)}
 function closeM(){const d=document.getElementById('md');if(d)d.remove()}
 let PEND=null;
@@ -673,5 +676,29 @@ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([tex
 function codeMake(){const t=document.getElementById('bk');t.value=saveText();t.select();try{navigator.clipboard.writeText(t.value)}catch(e){}}
 function codeLoad(){const b=parseSave(document.getElementById('bk').value);b?askImport(b):toast('Neplatný kód')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+function engVoices(){try{return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){return[]}}
+const vScore=v=>(/Zira/i.test(v.name)?200:0)+(/Natural/i.test(v.name)?50:0)+(/Online/i.test(v.name)?40:0)+(/Aria|Jenny|Guy|Ava|Andrew|Emma|Brian|Michelle|Ana\b/i.test(v.name)?30:0)+(/Google US English/i.test(v.name)?25:0)+(/Enhanced|Premium|Siri/i.test(v.name)?20:0)+(/Samantha|Alex|Zoe|Evan|Nicky/i.test(v.name)?10:0)+(/^en[-_]US/i.test(v.lang)?15:0);
+function pickVoice(){const l=engVoices();if(S.voice){const v=l.find(x=>x.name===S.voice);if(v)return v}return l.sort((a,b)=>vScore(b)-vScore(a))[0]||null}
+function speak(t,slow,force){if((!S.snd&&!force)||!ttsOK())return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=pickVoice();u.lang=v?v.lang:'en-US';if(v)u.voice=v;u.rate=(S.rate||.9)*(slow?.6:1);speechSynthesis.speak(u)}catch(e){}}
+let VL=[];const IMAV=['ahma','ahmah','ammah','aama','ama','ah-ma'];
+function imaSet(v){S.ima=v;save();speak(v,false,true);voiceUI()}
+function voiceUI(){if(!ttsOK())return toast('Tenhle prohlížeč neumí přehrávat zvuk');VL=engVoices().sort((a,b)=>vScore(b)-vScore(a));
+modal(`<h3>🎙 Hlas výslovnosti</h3><p>Kvalitu hlasu určuje tvůj prohlížeč a systém. Nejlíp zní hlasy „Natural“ v Microsoft Edge, hlasy Google v Chromu a hlasy Enhanced / Premium na Apple zařízeních. Vyber ten, který ti zní nejlíp.</p>${VL.length?`<select id="vsel" onchange="vSet(this.value)"><option value="">Automaticky (nejlepší dostupný)</option>${VL.map((v,i)=>`<option value="${i}" ${S.voice===v.name?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select><p style="margin-top:10px">Rychlost: <input type="range" id="vrate" min="0.6" max="1.2" step="0.05" value="${S.rate||.9}" oninput="vRate(this.value)"></p>`:'<p><b>Nenašel jsem žádný anglický hlas.</b> Zkus to za chvilku, nebo si v systému doinstaluj anglický hlas.</p>'}<p style="margin-top:12px">Ladění „I’ma“: klikni na variantu, která zní jako „ama“.</p><div class="mb">${IMAV.map(v=>`<button class="ghost ${(S.ima||'ahma')===v?'sel':''}" onclick="imaSet('${v}')">${v}</button>`).join('')}</div><div class="mb"><button class="play" onclick="vTest()">▶ Vyzkoušet</button><button class="ghost" onclick="closeM()">Hotovo</button></div>`)}
+function vSet(i){S.voice=i===''?'':VL[+i].name;save();vTest()}
+function vRate(x){S.rate=Math.max(.5,Math.min(1.3,+x||.9));save()}
+function vTest(){speak("Hello! I'm gonna say it fast: gonna, wanna, gotta. I'm telling you, it's great.",false,true)}
+const SPX=['abc','gram','homo'];let SPS=new Set(),spWeak=false;
+const spElig=i=>!SPX.includes(i.k),spPool=()=>all().filter(i=>spElig(i)&&SPS.has(i.k+':'+i.g)&&(!spWeak||(S.sp[i.id]||0)<3));
+function openSpell(){stopT();curW=null;G=null;LD=null;PAGE='sp';if(!SPS.size)['basics','vocab'].forEach(k=>W[k].groups.forEach((_,g)=>SPS.add(k+':'+g)));drawSpell()}
+function drawSpell(){const ws=ORD.filter(k=>!SPX.includes(k));
+$('#app').innerHTML=`<button class="ghost" onclick="home()">← Zpět</button><h1 style="margin-top:14px">✍️ Spelling</h1><p class="sub">Slyšíš slovo nebo frázi a píšeš ji. Vyber témata, ze kterých se mají brát slova. Funguje to pro všechna slova z tematických lekcí. Apostrof si vložíš tlačítkem vedle políčka.</p>
+<div class="tools"><button class="play" onclick="spStart()">▶ Hrát (${spPool().length} slov)</button><button class="ghost" onclick="spAll(true)">Vybrat vše</button><button class="ghost" onclick="spAll(false)">Nic</button><label class="pill"><input type="checkbox" ${spWeak?'checked':''} onchange="spWeak=this.checked;drawSpell()"> jen slova, která ještě neumím napsat</label></div>
+${ws.map(k=>{const w=W[k];return`<h2>${w.ic} ${esc(w.n)}</h2><div class="chips">${w.groups.map((n,g)=>{const key=k+':'+g,c=w.items.filter(i=>i.g===g&&(!spWeak||(S.sp[i.id]||0)<3)).length;return`<button class="gh ${SPS.has(key)?'on':''}" onclick="spTog('${key}')"><span class="chk">✓</span>${esc(n)}<small>${c}</small></button>`}).join('')}</div>`}).join('')}`}
+function spTog(key){SPS.has(key)?SPS.delete(key):SPS.add(key);drawSpell()}
+function spAll(on){SPS=new Set();if(on)ORD.filter(k=>!SPX.includes(k)).forEach(k=>W[k].groups.forEach((_,g)=>SPS.add(k+':'+g)));drawSpell()}
+function spStart(){const pool=spPool();if(pool.length<1)return toast('Vyber aspoň jedno téma');if(!ttsOK())return toast('Tenhle prohlížeč neumí přehrávat zvuk');if(!S.snd){S.snd=true;save();hud()}
+stopT();G={k:'spell',pool,mode:'spell',n:0,ans:0,ok:0,close:0,total:10,lives:3,combo:0,xp:0,score:0,left:60,last:null,over:false,done:false};next()}
+function spellRec(){const ks=new Set(all().filter(i=>spElig(i)&&(S.m[i.id]||0)>=2&&(S.sp[i.id]||0)<2).map(i=>i.k+':'+i.g));SPS=ks.size?ks:SPS;spWeak=true;spStart()}
+function spHint(){if(!G||G.done||!G.q)return;const it=G.q.it,w=W[it.k],h=G.q.C.split(' ').map(x=>x[0]+x.slice(1).replace(/[A-Za-z0-9]/g,'_')).join(' ');const f=$('#fb');f.className='fb c';f.innerHTML=`💡 ${esc(h)} · ${esc(w.sp==='a'?it.q:it.a)}`}
 hud();home();
 </script></body></html>
