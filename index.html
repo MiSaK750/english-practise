@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Practice – výslovnost, slang, zkratky</title>
+<style>
+:root{--bg:#101a3a;--card:#fff7e8;--ink:#1b1f33;--red:#e8453c;--gold:#f2c14e;--teal:#4cc9b0;--pink:#f08fb3;--mute:#a9b4e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--card);background:radial-gradient(1100px 650px at 85% -10%,#3b4fb0 0,transparent 60%),radial-gradient(900px 600px at -10% 110%,#6a2a6e 0,transparent 55%),var(--bg);background-attachment:fixed;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;background:rgba(16,26,58,.92);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff1a}
+.logo{display:flex;align-items:center;gap:10px;background:none;font-weight:700}
+.logo b{display:grid;place-items:center;width:38px;height:38px;background:var(--red);border-radius:8px;font-size:1.1rem;transform:rotate(-4deg)}
+.lv{flex:1;min-width:130px;max-width:280px;margin-left:auto}
+.lv small{display:flex;justify-content:space-between;color:var(--mute);font-size:.76rem;margin-bottom:3px}
+.bar{height:9px;background:#ffffff1f;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:9px;transition:width .4s}
+.pill{background:#ffffff14;padding:6px 11px;border-radius:20px;font-size:.85rem;white-space:nowrap}
+.pill.off{opacity:.45;text-decoration:line-through}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:clamp(1.6rem,4.5vw,2.5rem);line-height:1.15;margin-bottom:8px}
+h2{font-size:1.15rem;margin:22px 0 10px}
+.sub{color:var(--mute);max-width:64ch;line-height:1.5;margin-bottom:16px}
+.path{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;color:var(--mute);font-size:.85rem}
+.path span{background:#ffffff12;padding:4px 10px;border-radius:14px}
+.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.world{text-align:left;background:var(--card);color:var(--ink);border-radius:14px 14px 14px 4px;padding:18px;box-shadow:0 6px 0 #0006;transition:transform .15s}
+.world:hover{transform:translateY(-4px) rotate(-.6deg)}
+.world .ic{font-size:2.6rem;line-height:1}.world h3{margin:8px 0 2px}
+.world p{font-size:.85rem;color:#5b5a6e;min-height:3.8em;line-height:1.3}
+.world .bar{background:#1b1f3322;margin-top:10px}.world .bar i{background:var(--red)}
+.world em{font-style:normal;font-size:.78rem;color:#5b5a6e;display:block;margin-top:4px}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:6px}
+.rec{background:#ffffff10;border:1px solid #ffffff22;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;text-align:left}
+.rec b{font-size:1.02rem}.rec span{color:var(--mute);font-size:.85rem;line-height:1.35}.rec:hover{background:#ffffff1c}
+.ghost{background:#ffffff14;padding:8px 14px;border-radius:20px}.ghost:hover{background:#ffffff26}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.play{background:var(--red);font-weight:700;font-size:1.05rem;padding:12px 28px;border-radius:12px;box-shadow:0 5px 0 #8a2018}
+.play:active{transform:translateY(3px);box-shadow:0 2px 0 #8a2018}
+.tip{background:#ffffff12;border-left:4px solid var(--gold);padding:10px 14px;border-radius:8px;color:var(--mute);font-size:.9rem;line-height:1.45;margin:8px 0}
+.det{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-height:96px;background:#ffffff0f;border-radius:14px;padding:12px 18px;margin:10px 0}
+.det .big{font-size:1.9rem;font-weight:700;background:var(--card);color:var(--ink);border-radius:8px;padding:4px 16px}
+rt{font-size:.5em;font-weight:400;color:#b3541e;line-height:1.25;font-style:italic;letter-spacing:0}
+.det rt,.sub rt,.rec rt{color:var(--gold)}
+.ro{color:var(--gold);font-style:italic}
+.gh{display:flex;align-items:center;gap:10px;background:none;color:var(--mute);margin:18px 0 8px}
+.gh small{background:#ffffff14;border-radius:10px;padding:1px 8px}
+.chk{width:22px;height:22px;border-radius:5px;border:2px solid var(--mute);display:grid;place-items:center;font-size:.8rem;color:transparent}
+.on .chk{background:var(--gold);border-color:var(--gold);color:var(--ink)}.on{color:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+.cell{background:var(--card);color:var(--ink);border-radius:8px;padding:8px;text-align:center;border-bottom:4px solid #b9ae95;transition:transform .12s}
+.cell:hover{transform:translateY(-3px)}
+.cell b{display:block;font-size:1.05rem;line-height:1.9}.cell small{display:block;font-size:.75rem;color:#5b5a6e}
+.m1,.m2{border-bottom-color:var(--pink)}.m3,.m4{border-bottom-color:var(--gold)}.m5{border-bottom-color:var(--teal)}
+.hud{display:flex;align-items:center;gap:12px;margin-bottom:18px}.hud .bar{flex:1;height:12px}
+.hearts{color:var(--red);font-size:1.3rem;letter-spacing:2px;white-space:nowrap}
+.qcard{background:var(--card);color:var(--ink);border-radius:18px;padding:24px 20px;text-align:center;box-shadow:0 8px 0 #0006}
+.pr{color:#5b5a6e;margin-bottom:6px}
+.qbig{font-size:clamp(1.8rem,7vw,3rem);font-weight:700;line-height:1.5;margin:6px 0 10px;background:none;color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+.opt{background:#fff;border:2px solid #d9cfb6;color:var(--ink);padding:14px;border-radius:12px;font-size:1.05rem}
+.opt:hover{border-color:var(--gold)}.opt.ok{background:#c9f2e4;border-color:var(--teal)}.opt.bad{background:#ffd5d1;border-color:var(--red)}
+#ti,#sq{width:min(100%,420px);padding:12px;border-radius:10px;border:2px solid #d9cfb6;font-size:1.15rem;margin:10px 6px 10px 0;background:#fff;color:var(--ink)}
+#ti{text-align:center}
+.fb{margin-top:16px;line-height:1.55;min-height:1.5em}.fb.g{color:#0d7a5f}.fb.b{color:#b3261e}.fb.c{color:#8a5a00}
+.fb .ro{color:#b3541e}
+.next{margin-top:10px;color:#fff}
+.sum{background:#ffffff0f;border-radius:16px;padding:24px;text-align:center}.sum .big{font-size:3rem;font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:var(--ink);padding:10px 18px;border-radius:20px;font-weight:700;z-index:9}
+details{margin-top:28px;color:var(--mute)}summary{cursor:pointer}
+textarea{width:100%;height:90px;margin:8px 0;padding:8px;border-radius:8px;border:1px solid #ffffff33;background:#00000033;color:var(--card)}
+.ghr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 8px}.ghr .gh{margin:0}.sk{margin-left:auto;font-size:.8rem;padding:5px 12px}
+.qcard .ghost{color:var(--ink);background:#e9dfc6}.qcard .ghost:hover{background:#ddd0ae}.ap{font-weight:700;font-size:1.25rem;padding:6px 16px;margin-right:6px}
+.chip{display:inline-block;margin:3px;padding:4px 10px;border-radius:14px;font-size:.92rem}.chip.g{background:#c9f2e4;color:#0d5a45}.chip.c{background:#ffe9b8;color:#7a4a00}.chip.u{background:#e5e5ee;color:#444}
+summary{cursor:pointer}.tip summary{color:var(--card);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0 16px}.stat{background:#ffffff12;border-radius:12px;padding:14px 16px}.stat b{font-size:2rem;color:var(--gold)}.stat span{display:block;color:var(--card)}
+.big{font-size:.95rem;padding:9px 16px}.note{font-size:.8rem;color:var(--mute);margin:8px 0 16px}.wide{width:100%;max-width:460px;display:block}.bkp{margin:8px 0}
+.ph{color:var(--gold);font-weight:700;font-size:.9rem;margin:20px 0 8px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#ffffff10;border:2px solid transparent;border-radius:10px;padding:4px 12px;margin-bottom:8px}.row.cur{border-color:var(--gold)}
+.rm{flex:1;min-width:200px;display:flex;align-items:center;gap:14px;background:none;text-align:left;padding:8px 0}.ri{font-size:1.5rem;width:36px;text-align:center}.rt2{flex:1;display:flex;flex-direction:column;gap:6px}
+.sc{display:block;width:100%;text-align:left;background:#ffffff12;border-left:4px solid var(--red);border-radius:10px;padding:12px 16px;margin-bottom:10px}.sc:hover{background:#ffffff1e}.sc b{display:block;margin-bottom:2px}.sc span{color:var(--mute);font-size:.88rem;line-height:1.4}
+.row .rt2{flex:1;min-width:200px}.row{padding:10px 12px}h2#sensei{scroll-margin-top:72px}.sc{outline:3px solid transparent;outline-offset:2px}.sc.hl{animation:hlf .6s ease-in-out 3}
+@keyframes hlf{0%,100%{outline-color:transparent}50%{outline-color:var(--gold)}}
+.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:20;padding:16px}.mbox{background:#1d2a5c;color:var(--card);border-radius:14px;padding:20px;max-width:460px;line-height:1.5;box-shadow:0 10px 40px #000a}.mbox h3{margin-bottom:8px}.mbox p{margin-bottom:8px}.mb{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.bkd{margin:0 0 14px}
+</style></head><body>
+<header>
+<button class="logo" onclick="home()" aria-label="Domů"><b>Aa</b><span>English Practice</span></button>
+<div class="lv"><small><span id="lvt"></span><span id="lvx"></span></small><div class="bar"><i id="lvb"></i></div></div>
+<div class="pill" id="stk"></div>
+<button class="pill" onclick="srch()">🔍 Hledat</button>
+<button class="pill" id="snd" onclick="tg('snd')" title="Zvuk výslovnosti"></button>
+<button class="pill" id="ipb" onclick="tg('ipa')" title="Výslovnost v IPA nad slovy"></button>
+<button class="pill" id="trb" onclick="tg('tr')" title="Český přepis výslovnosti nad slovy"></button>
+</header>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),rnd=n=>Math.random()*n|0,shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/'/g,'’');
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+const nz=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let S={xp:0,streak:0,last:'',m:{},er:{},t:{},best:{},rc:[],day:{d:'',n:0},snd:true,ipa:true,tr:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem('english-dojo')||'{}'))}catch(e){}
+S.sk=S.sk||{};S.m=S.m||{};S.er=S.er||{};S.t=S.t||{};S.best=S.best||{};S.rc=S.rc||[];S.day=S.day||{d:'',n:0};if(S.ipa===undefined)S.ipa=true;
+const save=()=>{try{localStorage.setItem('english-dojo',JSON.stringify(S))}catch(e){}};
+(function(){for(const key in S.sk){const p=S.sk[key];if(p&&typeof p==='object'){for(const id in p)if(S.m[id]===4){if(p[id]>0)S.m[id]=p[id];else delete S.m[id]}S.sk[key]=1}}})();
+
+/* DATA — řádek: otázka|význam/zkrácená forma|český přepis|IPA|alternativy|čtení pro TTS
+   alternativy: slovo> = taky správně, slovo=význam = blízké, ale jiný význam */
+const D=[
+['abc','🔤','Abeceda','Jak se jmenují písmena a jak se čtou zkratky po písmenech (USA, FBI…).','q',[
+['A – I','Název písmene ≠ jeho zvuk ve slově. Tady se učíš názvy.',`A|ej|ej|eɪ
+B|bí|bí|biː
+C|sí|sí|siː
+D|dí|dí|diː
+E|í|í|iː
+F|ef|ef|ɛf
+G|dží|dží|dʒiː
+H|ejč|ejč|eɪtʃ
+I|aj|aj|aɪ`],
+['J – R','',`J|džej|džej|dʒeɪ
+K|kej|kej|keɪ
+L|el|el|ɛl
+M|em|em|ɛm
+N|en|en|ɛn
+O|ou|ou|oʊ
+P|pí|pí|piː
+Q|kjú|kjú|kjuː
+R|ár|ár|ɑːr`],
+['S – Z','W se jmenuje „double U“, americky Z = zí (britsky zed).',`S|es|es|ɛs
+T|tí|tí|tiː
+U|jú|jú|juː
+V|ví|ví|viː
+W|dablju|dablju|ˈdʌbəl juː
+X|eks|eks|ɛks
+Y|vaj|vaj|waɪ
+Z|zí|zí|ziː`],
+['Zkratky po písmenech','Čtou se písmeno po písmenu, přízvuk je na posledním.',`USA|jú es ej|jú es ej|ˌjuː ɛs ˈeɪ
+FBI|ef bí aj|ef bí aj|ˌɛf biː ˈaɪ
+TV|tí ví|tí ví|ˌtiː ˈviː
+DVD|dí ví dí|dí ví dí|ˌdiː ˌviː ˈdiː
+PC|pí sí|pí sí|ˌpiː ˈsiː
+OK|oukej|oukej|ˌoʊˈkeɪ`]],['Jak se to řekne?','Které je to písmeno?']],
+['pron','🗣','Výslovnost','Zvuky, které česky nemáme: th, w, r, samohlásky, tiché písmeno, -ed.','q',[
+['TH neznělé','Jazyk mezi zuby a jen foukej vzduch. Česky to nejvíc zní jako „s“, ale s jazykem venku.',`think|myslet|sink|θɪŋk
+thing|věc|sing|θɪŋ|stuff=věci (hromadně)
+three|tři|sri|θriː
+thank you|děkuji|senk jů|ˈθæŋk juː|thanks>
+month|měsíc|manss|mʌnθ
+mouth|pusa, ústa|mauss|maʊθ|lips=rty;lip=ret
+birthday|narozeniny|bérssdej|ˈbɝːθdeɪ`],
+['TH znělé','Stejná pozice jazyka, ale zapoj hlas, jako „z“ s jazykem mezi zuby.',`this|tohle|zis|ðɪs
+that|tamto|zät|ðæt
+the|(člen)|ze|ðə
+they|oni|zej|ðeɪ
+mother|matka|mazer|ˈmʌðɚ|mom>;mum>
+weather|počasí|vezer|ˈwɛðɚ
+together|spolu|tugezer|təˈɡɛðɚ`],
+['W, V a R','W = rty do „u“ (vóter, ne bóter). R = jazyk se nedotýká patra, žádné rrr.',`water|voda|vóter|ˈwɔːtɚ
+very|velmi|veri|ˈvɛri
+west|západ|vest|wɛst
+why|proč|vaj|waɪ
+world|svět|vörld|wɝːld
+right|správně|rajt|raɪt|correct>
+red|červená|red|rɛd
+library|knihovna|lajbreri|ˈlaɪbrɛri`],
+['Samohlásky','Krátké vs. dlouhé: ship ≠ sheep. „ä“ = otevřené e (mezi a a e).',`ship|loď|šip|ʃɪp
+sheep|ovce|šíp|ʃiːp
+full|plný|ful|fʊl
+fool|hlupák|fúl|fuːl
+bad|špatný|bäd|bæd
+bed|postel|bed|bɛd
+cup|hrnek|kap|kʌp|mug=hrnek (větší)
+cap|čepice|käp|kæp|hat=klobouk`],
+['Tiché písmeno a -ed','Některá písmena se nečtou. Koncovka -ed zní třemi způsoby: t, d, id.',`knife|nůž|najf|naɪf
+know|vědět|nou|noʊ
+write|psát|rajt|raɪt
+island|ostrov|ajlend|ˈaɪlənd
+listen|poslouchat|lisn|ˈlɪsn̩
+Wednesday|středa|venzdej|ˈwɛnzdeɪ
+comfortable|pohodlný|kamftebl|ˈkʌmftəbl̩
+worked|pracoval|vörkt|wɝːkt
+played|hrál|plejd|pleɪd
+wanted|chtěl|vántid|ˈwɑːntɪd`]]],
+['basics','📘','Základy angličtiny','Být, zájmena, tázací slova a fráze na přežití. Každá skupina je malá lekce.','q',[
+['Zájmena','',`I|já|aj|aɪ
+you|ty / vy|jů|juː
+he|on|hí|hiː
+she|ona|ší|ʃiː
+it|ono|it|ɪt
+we|my|ví|wiː
+they|oni|zej|ðeɪ
+my|můj|maj|maɪ
+your|tvůj|jór|jɔːr`],
+['Být a mít','am / is / are = jsem / je / jsou.',`I am|jsem|aj äm|aɪ æm
+you are|jsi / jste|jů ár|juː ɑːr
+he is|on je|hí iz|hiː ɪz
+she is|ona je|ší iz|ʃiː ɪz
+it is|je to|it iz|ɪt ɪz
+we are|jsme|ví ár|wiː ɑːr
+they are|jsou|zej ár|ðeɪ ɑːr
+I have|mám|aj häv|aɪ hæv`],
+['Tázací slova','',`what|co|vot|wʌt
+where|kde|ver|wɛr
+when|kdy|ven|wɛn
+who|kdo|hú|huː
+why|proč|vaj|waɪ
+how|jak|hau|haʊ
+which|který|vič|wɪtʃ
+how much|kolik (nepočitatelné)|hau mač|haʊ ˈmʌtʃ
+how many|kolik (počitatelné)|hau meni|haʊ ˈmɛni`],
+['Fráze na přežití','',`Hello|ahoj|helou|həˈloʊ|hi>;hey>
+Good morning|dobré ráno|gud mórnin|ɡʊd ˈmɔːrnɪŋ
+Thank you|děkuji|senk jů|ˈθæŋk juː|thanks>
+You're welcome|není zač|jór velkam|jɔːr ˈwɛlkəm|no problem>
+Excuse me|promiňte|ikskjús mí|ɪkˈskjuːz miː|pardon me>
+I'm sorry|omlouvám se|ajm sári|aɪm ˈsɑːri|sorry>
+Nice to meet you|těší mě|najs tu mít jů|naɪs tə ˈmiːt juː
+How are you?|jak se máš?|hau ár jů|haʊ ɑːr juː|how are you doing?>
+I don't understand|nerozumím|aj dont anderständ|aɪ doʊnt ˌʌndɚˈstænd
+Can you repeat that?|můžeš to zopakovat?|kän jů ripít zät|kæn juː rɪˈpiːt ðæt
+Where is the toilet?|kde je záchod?|ver iz ze tojlet|wɛr ɪz ðə ˈtɔɪlət|where's the bathroom?>
+How much is it?|kolik to stojí?|hau mač iz it|haʊ mʌtʃ ɪz ɪt
+I don't know|nevím|aj dont nou|aɪ doʊnt noʊ`]]],
+['gram','✏️','Gramatika','Procvičování gramatiky doplňováním slov. U každé skupiny je vysvětlení a odpovědi píšeš.','q',[
+['Být: am / is / are','V angličtině se sloveso „být“ mění: I am, he / she / it is, we / you / they are. Nikdy ho nevynecháš a vždy potřebuješ podmět: „Jsem student“ = I am a student.',`I ___ a student.|am|Jsem student.
+She ___ happy.|is|Je šťastná.
+We ___ friends.|are|Jsme kamarádi.
+It ___ cold today.|is|Dnes je zima.
+They ___ at school.|are|Jsou ve škole.
+You ___ my friend.|are|Jsi můj kamarád.`],
+['Přítomný čas: -s','U he / she / it dostane sloveso na konec -s: I work, ale she works. U ostatních osob zůstává beze změny.',`She ___ (work) every day.|works|Pracuje každý den.
+I ___ (play) football.|play|Hraju fotbal.
+He ___ (like) pizza.|likes|Má rád pizzu.
+They ___ (live) in Prague.|live|Bydlí v Praze.
+My dad ___ (drink) coffee.|drinks|Táta pije kávu.
+We ___ (watch) TV.|watch|Koukáme na televizi.`],
+['Zápor: don’t / doesn’t','Zápor v přítomném čase: I / you / we / they + don’t, he / she / it + doesn’t. Za doesn’t už sloveso nemá -s. Apostrof zkracuje „not“.',`I ___ like tea.|don't|Nemám rád čaj.||do not>
+She ___ like tea.|doesn't|Nemá ráda čaj.||does not>
+They ___ speak French.|don't|Nemluví francouzsky.||do not>
+He ___ work on Sunday.|doesn't|V neděli nepracuje.||does not>
+We ___ have a car.|don't|Nemáme auto.||do not>
+It ___ work.|doesn't|Nefunguje to.||does not>`],
+['a / an','An se dává před samohláskový ZVUK: an apple, an hour (h se nečte), ale a university (začíná na „j“).',`___ apple|an|jablko
+___ banana|a|banán
+___ hour|an|hodina
+___ university|a|univerzita
+___ egg|an|vejce
+___ dog|a|pes`],
+['Množné číslo','Většinou +s (cats), po s / sh / ch / x +es (boxes), -y → -ies (city → cities). Nepravidelné se musíš naučit: man → men, child → children, foot → feet.',`two ___ (box)|boxes|dvě krabice
+three ___ (child)|children|tři děti
+five ___ (cat)|cats|pět koček
+two ___ (man)|men|dva muži
+many ___ (city)|cities|mnoho měst
+two ___ (foot)|feet|dvě chodidla`],
+['Minulý čas','Pravidelná slovesa +ed (played), nepravidelná se učíš zvlášť: go → went, eat → ate, see → saw, have → had.',`Yesterday I ___ (go) to school.|went|Včera jsem šel do školy.
+She ___ (play) tennis.|played|Hrála tenis.
+We ___ (eat) pizza.|ate|Jedli jsme pizzu.
+He ___ (see) a film.|saw|Viděl film.
+They ___ (watch) TV.|watched|Koukali na televizi.
+I ___ (have) a dog.|had|Měl jsem psa.`],
+['Otázky: do / does / is','Otázka s obyčejným slovesem: Do / Does + podmět + sloveso. S „být“ jen prohodíš pořadí: She is → Is she?',`___ you like pizza?|Do|Máš rád pizzu?
+___ she work here?|Does|Pracuje tady?
+___ he a teacher?|Is|Je učitel?
+___ they at home?|Are|Jsou doma?
+___ your mom cook?|Does|Vaří tvoje máma?
+___ we late?|Are|Jdeme pozdě?`],
+['Předložky: in / on / at','at = přesný bod (at 7, at home), on = dny (on Monday), in = měsíce, roky a uvnitř (in May, in Prague).',`I get up ___ 7 o'clock.|at|Vstávám v sedm.
+See you ___ Monday.|on|Uvidíme se v pondělí.
+My birthday is ___ May.|in|Narozeniny mám v květnu.
+She lives ___ Prague.|in|Bydlí v Praze.
+I'm ___ home.|at|Jsem doma.
+We eat ___ the morning.|in|Jíme ráno.`]
+],null,'gram',`<b>Základní stavba věty:</b> podmět + sloveso + zbytek. <i>I like pizza.</i> Česky řekneš „Mám rád pizzu“ bez „já“, anglicky podmět nikdy nevynecháš.<br><b>Sloveso být</b> (am / is / are) se nevynechává: <i>She is happy.</i><br><b>Členy:</b> a / an = „nějaký“, the = „ten konkrétní“. Česky je nemáme, tak si na ně zvykej.<br><b>Pevný slovosled:</b> kdo – dělá – co – kde – kdy: <i>I eat pizza at home.</i><br><b>Jak cvičit:</b> doplňuješ chybějící slovo. Vysvětlení skupiny se ukáže i po chybě.`],
+['vocab','🍎','Slovíčka','Základní slovní zásoba podle témat.','q',[
+['Jídlo a pití','',`bread|chléb|bred|brɛd
+cheese|sýr|číz|tʃiːz
+chicken|kuře|čiken|ˈtʃɪkɪn|hen=slepice
+apple|jablko|äpl|ˈæpl̩
+water|voda|vóter|ˈwɔːtɚ
+vegetables|zelenina|vedžtebls|ˈvɛdʒtəblz|veggies>`],
+['Rodina a lidé','',`mother|matka|mazer|ˈmʌðɚ|mom>;mum>;mama>
+father|otec|fázer|ˈfɑːðɚ|dad>;daddy>
+brother|bratr|brazer|ˈbrʌðɚ|bro>
+sister|sestra|sister|ˈsɪstɚ|sis>
+grandmother|babička|grändmazer|ˈɡrænˌmʌðɚ|grandma>;granny>
+friend|kamarád|frend|frɛnd|buddy>;mate>;pal>`],
+['Místa','',`house|dům|haus|haʊs|home=domov
+school|škola|skúl|skuːl
+airport|letiště|érport|ˈɛrˌpɔːrt
+street|ulice|strít|striːt|road=silnice
+shop|obchod|šáp|ʃɑːp|store>;market>
+city|město|siti|ˈsɪti|town=městečko`],
+['Slovesa','',`go|jít|gou|ɡoʊ|walk=jít pěšky
+eat|jíst|ít|iːt
+see|vidět|sí|siː|look=dívat se;watch=sledovat
+make|dělat, vyrábět|mejk|meɪk|do=dělat (obecně)
+take|vzít|tejk|teɪk|get=dostat
+understand|rozumět|anderständ|ˌʌndɚˈstænd`],
+['Přídavná jména','',`big|velký|big|bɪɡ|large>;huge=obrovský
+small|malý|smól|smɔːl|little>;tiny=drobný
+good|dobrý|gud|ɡʊd|nice=milý;great=skvělý
+bad|špatný|bäd|bæd|terrible=hrozný
+beautiful|krásný|bjútiful|ˈbjuːtɪfl̩|pretty>;gorgeous=nádherný
+difficult|těžký|difikalt|ˈdɪfɪkəlt|hard>`]]],
+['homo','👯','Podobná slova','Slova, která se čtou stejně, ale píšou jinak a mají jiný význam. Podle věty poznáš, které doplnit.','q',[
+['there / their / they’re','Všechna tři se čtou stejně /ðɛr/ („zér“). there = tam / je, their = jejich, they’re = they are (zkratka, proto apostrof).',`___ is a cat on the sofa.|There|Na gauči je kočka.|there/their/they're
+That is ___ house.|their|To je jejich dům.|there/their/they're
+___ coming to the party.|They're|Přijdou na večírek.|there/their/they're
+Put the book over ___.|there|Polož knihu támhle.|there/their/they're
+___ dog is very big.|Their|Jejich pes je velký.|there/their/they're
+I think ___ late.|they're|Myslím, že jdou pozdě.|there/their/they're`],
+['to / too / two','Všechna se čtou /tuː/ („tú“). to = k / do / před slovesem, too = taky / příliš, two = 2.',`I want ___ go home.|to|Chci jít domů.|to/too/two
+She is ___ tired.|too|Je moc unavená.|to/too/two
+I have ___ brothers.|two|Mám dva bratry.|to/too/two
+Me ___!|too|Já taky!|to/too/two
+He goes ___ school.|to|Chodí do školy.|to/too/two
+It costs ___ dollars.|two|Stojí to dva dolary.|to/too/two`],
+['your / you’re, its / it’s','your = tvůj, you’re = you are. its = jeho / její (přivlastnění, bez apostrofu!), it’s = it is. Apostrof vždy znamená zkratku.',`___ my best friend.|You're|Jsi můj nejlepší kamarád.|your/you're
+Is this ___ bag?|your|Je to tvoje taška?|your/you're
+I like ___ new car.|your|Líbí se mi tvoje nové auto.|your/you're
+___ cold today.|It's|Dnes je zima.|its/it's
+The dog wants ___ food.|its|Pes chce své jídlo.|its/it's
+I think ___ going to rain.|it's|Myslím, že bude pršet.|its/it's`],
+['see–sea, write–right, know–no','see / sea = /siː/, write / right = /raɪt/, know / no = /noʊ/. Čtou se stejně, význam poznáš z věty.',`I can ___ the sea from here.|see|Odsud vidím moře.|see/sea
+We swam in the ___.|sea|Plavali jsme v moři.|see/sea
+Please ___ your name.|write|Napiš prosím své jméno.|write/right
+Turn ___ at the corner.|right|Na rohu zahni doprava.|write/right
+I ___ the answer.|know|Znám odpověď.|know/no
+There is ___ milk.|no|Není tu žádné mléko.|know/no`],
+['meet–meat a další páry','meet / meat = /miːt/, week / weak = /wiːk/, son / sun = /sʌn/, buy / by / bye = /baɪ/, hear / here = /hɪr/, whether / weather = /ˈwɛðɚ/.',`Nice to ___ you.|meet|Rád tě poznávám.|meet/meat
+I don't eat ___.|meat|Nejím maso.|meet/meat
+She is ___ today.|weak|Je dnes slabá.|week/weak
+Next ___ I'm free.|week|Příští týden mám volno.|week/weak
+The ___ is hot.|sun|Slunce je horké.|son/sun
+My ___ is ten.|son|Můj syn je desetiletý.|son/sun
+I want to ___ a car.|buy|Chci si koupit auto.|buy/by/bye
+___ the way, who is that?|By|Mimochodem, kdo to je?|buy/by/bye
+I can't ___ you.|hear|Neslyším tě.|hear/here
+Come ___!|here|Pojď sem!|hear/here
+I don't know ___ it's true.|whether|Nevím, jestli je to pravda.|whether/weather
+The ___ is nice.|weather|Počasí je hezké.|whether/weather`]
+],null,'gram'],
+['syn','🌱','Rozšíření slovní zásoby','K slovu napiš co nejvíc slov, která znamenají to samé nebo hodně podobné. Vychází to, když najdeš aspoň 3.','q',[
+['Přídavná jména','Zkus vymyslet aspoň 3. Nevadí, když nějaké synonymum nemám v seznamu, označím ho jako „nemám v seznamu“.',`big|velký|||large>;huge>;enormous>;giant>;massive>;vast>;great=skvělý (i velký)
+small|malý|||little>;tiny>;mini>;petite>;miniature>;compact>
+good|dobrý|||great>;nice>;fine>;excellent>;awesome>;wonderful>;fantastic>;brilliant>;cool=skvělý (hovorově)
+bad|špatný|||terrible>;awful>;horrible>;poor>;nasty>;dreadful>;evil=zlý (zlo)
+happy|šťastný|||glad>;cheerful>;joyful>;pleased>;delighted>;content>;merry>
+sad|smutný|||unhappy>;down>;upset>;miserable>;gloomy>;depressed>;blue>
+smart|chytrý|||clever>;intelligent>;bright>;wise>;brainy>;sharp>
+fast|rychlý|||quick>;rapid>;speedy>;swift>;hasty=ukvapený
+beautiful|krásný|||pretty>;gorgeous>;lovely>;stunning>;attractive>;cute=roztomilý;handsome=pohledný (spíš muži)
+funny|legrační|||amusing>;hilarious>;humorous>;comic>;witty=vtipný (duchaplně)
+angry|naštvaný|||mad>;furious>;cross>;annoyed>;irritated>;upset=rozrušený
+tired|unavený|||sleepy>;exhausted>;weary>;drained>;fatigued>;worn out>`],
+['Slovesa a další','Slova s více významy mají „blízká“ synonyma: ta tě nepotrestají, jen ti řeknu, co znamenají.',`start|začít|||begin>;commence>;launch>;kick off>;initiate>
+say|říct|||tell=říct (někomu);state>;mention>;declare>;announce>;speak=mluvit
+walk|jít, chodit|||stroll>;wander>;hike>;march>;stride>
+ask|ptát se|||inquire>;enquire>;question>;request>;demand=požadovat
+buy|koupit|||purchase>;get>;order>;acquire>;pick up>
+look|dívat se|||glance>;stare>;gaze>;peek>;view>;see=vidět;watch=sledovat
+friend|kamarád|||buddy>;pal>;mate>;companion>;bro>;fellow=kolega
+house|dům|||home>;residence>;dwelling>;apartment=byt;cottage=chata
+think|myslet|||believe>;suppose>;guess>;reckon>;consider>;imagine=představit si
+eat|jíst|||dine>;munch>;consume>;devour>;gobble>;snack=svačit`]
+],null,'syn'],
+['contr','✂️','Zkracování slov','Z „I am going to“ se stane „I’ma“. Nahoře plná forma, dole rychlá mluva. „I’ma“ se čte doslova „ama“ (bez j).','a',[
+['Řetěz: going to','Čím rychleji mluvíš, tím víc se zkracuje: going to → gonna → gon’. I’ma se čte „ama“.',`I am going to|I'm going to|ajm gouin tu|aɪm ˈɡoʊɪŋ tuː
+I'm going to|I'm gonna|ajm gánä|aɪm ˈɡɑːnə
+I'm gonna|I'ma|ama|ˈɑːmə||ama
+going to|gonna|gánä|ˈɡɑːnə
+gonna|gon'|gon|ɡɑːn`],
+['Slité dvojice','want to → wanna, have to → hafta… Hovorově, ve slušném psaní ne.',`want to|wanna|vánä|ˈwɑːnə
+got to|gotta|gotä|ˈɡɑːɾə
+have to|hafta|häftä|ˈhæftə
+let me|lemme|lemi|ˈlɛmi
+give me|gimme|gimi|ˈɡɪmi
+kind of|kinda|kajndä|ˈkaɪndə
+sort of|sorta|sórtä|ˈsɔːrɾə
+out of|outta|autä|ˈaʊɾə
+lots of|lotta|lotä|ˈlɑːɾə
+don't know|dunno|danou|dəˈnoʊ
+should have|shoulda|šudä|ˈʃʊɾə
+could have|coulda|kudä|ˈkʊɾə
+would have|woulda|vudä|ˈwʊɾə`],
+['Spojování slov','Slova se slijí: what do you → whaddaya, did you → didja.',`what are you|whatcha|vočä|ˈwʌtʃə
+what do you|whaddaya|vodejä|ˈwʌɾəjə
+did you|didja|didžä|ˈdɪdʒə
+don't you|dontcha|dončä|ˈdoʊntʃə
+got you|gotcha|gočä|ˈɡɑːtʃə
+you all|y'all|jól|jɔːl`],
+['Klasické stažení','Apostrof nahrazuje vynechané písmeno.',`I am|I'm|ajm|aɪm
+you are|you're|jór|jʊr
+it is|it's|its|ɪts
+we will|we'll|víl|wiːl
+they have|they've|zejv|ðeɪv
+I would|I'd|ajd|aɪd
+do not|don't|dont|doʊnt
+cannot|can't|känt|kænt
+will not|won't|wont|woʊnt`]]],
+['fluent','🌊','Plynulá mluva','Jak mluví rodilí mluvčí: -ing → -in’, vypouštění hlásek, slité věty.','a',[
+['-ing → -in’','V rychlé řeči se g na konci „polyká“.',`I'm telling you|I'm tellin' you|ajm telin jů|aɪm ˈtɛlɪn juː
+doing|doin'|dúin|ˈduːɪn
+going|goin'|gouin|ˈɡoʊɪn
+nothing|nothin'|natin|ˈnʌθɪn
+something|somethin'|samsin|ˈsʌmθɪn
+talking|talkin'|tókin|ˈtɔːkɪn
+trying|tryin'|trajin|ˈtraɪɪn`],
+['Vynechané hlásky','because → ’cause, about → ’bout, them → ’em.',`because|'cause|kaz|kəz
+about|'bout|baut|baʊt
+them|'em|em|əm
+probably|prob'ly|prábli|ˈprɑːbli
+come on|c'mon|kmon|kəˈmɑːn
+and|'n'|n|ən`],
+['Slité věty','Celá věta zní jako jedno slovo.',`What are you doing?|Whatcha doin'?|vočä dúin|ˈwʌtʃə ˈduːɪn
+Do you want to go?|D'ya wanna go?|džä vánä gou|dʒə ˈwɑːnə ɡoʊ
+Give me a minute|Gimme a minute|gimi ä minit|ˈɡɪmi ə ˈmɪnɪt
+Let me know|Lemme know|lemi nou|ˈlɛmi noʊ
+I don't know|I dunno|aj danou|aɪ dəˈnoʊ
+Did you eat yet?|Jeet yet?|džít jet|ˈdʒiːt jɛt`]]],
+['net','💬','Internetová mluva','Psaní v chatu: písmena a čísla místo slov (r u ok?).','a',[
+['Písmena a čísla','u = you, r = are, 2 = to / too, 4 = for, 8 = ate (v rýmu).',`u|you|jů|juː
+r|are|ár|ɑːr
+ur|your / you're|jór|jɔːr
+r u ok?|are you OK?|ár jů oukej|ɑːr juː oʊˈkeɪ
+2day|today|tudej|təˈdeɪ
+4u|for you|fór jů|fɔːr juː
+b4|before|bifór|bɪˈfɔːr
+w8|wait|vejt|weɪt
+gr8|great|grejt|ɡreɪt
+l8r|later|lejter|ˈleɪɾɚ
+cya|see you|sí ja|siː jə`],
+['Úsporné psaní','Vynechané samohlásky a zkrácená slova.',`thx|thanks|senks|θæŋks|ty>
+ty|thank you|senk jů|ˈθæŋk juː|thx>
+tysm|thank you so much|senk jů sou mač|ˈθæŋk juː soʊ ˈmʌtʃ
+pls|please|plíz|pliːz
+ppl|people|pípl|ˈpiːpl̩
+txt|text|tekst|tɛkst
+luv|love|lav|lʌv
+u r gr8|you are great|jů ár grejt|juː ɑːr ɡreɪt
+k|okay|oukej|oʊˈkeɪ
+cuz|because|kaz|kəz`]]],
+['abbr','⚡','Zkratky','Chatové zkratky a jejich plná podoba (nvm → never mind, w8 → wait).','a',[
+['Každý den','',`nvm|never mind|never majnd|ˌnɛvɚ ˈmaɪnd
+idk|I don't know|aj dont nou|aɪ doʊnt noʊ
+ik|I know|aj nou|aɪ ˈnoʊ
+brb|be right back|bí rajt bäk|bi raɪt ˈbæk
+btw|by the way|baj ze vej|baɪ ðə ˈweɪ
+omg|oh my God|ou maj gád|oʊ maɪ ˈɡɑːd
+lol|laughing out loud|lól|ˈlæfɪŋ aʊt ˈlaʊd
+np|no problem|nou práblem|noʊ ˈprɑːbləm
+rn|right now|rajt nau|raɪt ˈnaʊ
+ttyl|talk to you later|tók tu jů lejter|ˈtɔːk tə ju ˈleɪɾɚ`],
+['Názory a reakce','',`imo|in my opinion|in maj opinjn|ɪn maɪ əˈpɪnjən
+tbh|to be honest|tu bí ánist|tə bi ˈɑːnɪst
+ngl|not gonna lie|nát gánä laj|nɑːt ˈɡɑːnə laɪ
+ikr|I know, right?|aj nou rajt|aɪ noʊ ˈraɪt
+smh|shaking my head|šejkin maj hed|ˈʃeɪkɪŋ maɪ ˈhɛd
+irl|in real life|in ríl lajf|ɪn ˈriːl laɪf
+afk|away from keyboard|ewej from kíbórd|əˈweɪ frʌm ˈkiːbɔːrd
+fyi|for your information|fór jór informejšn|fɔːr jɔːr ˌɪnfɚˈmeɪʃn
+asap|as soon as possible|es sún es pásibl|æz ˈsuːn æz ˈpɑːsəbl̩`]]]
+];
+const W={};
+D.forEach(([k,ic,n,d,sp,gs,pf,flag,intro])=>{const gr=flag==='gram',items=[];gs.forEach((g,gi)=>g[2].split('\n').forEach(l=>{const[q,a,r,ipa,alt,say]=l.split('|');
+items.push({id:k+':'+q,k,q,a,r:gr?'':r||'',cz:gr?r||'':'',opts:gr?(ipa||'').split('/').filter(Boolean):[],ipa:gr?'':ipa||'',say:say||'',g:gi,alt:(alt||'').split(';').filter(Boolean).map(x=>{const ok=x.endsWith('>');const p=ok?[x.slice(0,-1),'']:x.split('=');return{w:p[0],ok,m:p[1]}})})}));
+W[k]={k,ic,n,d,sp,gram:gr,syn:flag==='syn',intro:intro||'',pf:pf||(sp==='a'?['Jak to řeknu rychle?','Co to znamená naplno?']:['Co to znamená?','Jak se to řekne anglicky?']),groups:gs.map(g=>g[0]),tips:gs.map(g=>g[1]),items}});
+W.net.pf=W.abbr.pf=['Co to znamená?','Jak to napíšu zkratkou?'];
+const ORD=Object.keys(W),all=()=>ORD.flatMap(k=>W[k].items);
+const sels={};ORD.forEach(k=>sels[k]=new Set([0]));
+const face=it=>W[it.k].sp==='a'?it.a:it.q,voice=it=>W[it.k].gram?it.q.replace(/\s*\([^)]*\)/g,'').replace('___',it.a.split(' / ')[0]):it.say||face(it);
+const pron=(it,sk)=>{const l=[];if(S.ipa&&it.ipa)l.push('/'+esc(it.ipa)+'/');if(S.tr&&it.r&&it.r!==sk)l.push(esc(it.r));return l.join('<br>')};
+const dsp=(it,t,sk)=>{const p=t===face(it)?pron(it,sk):'';return p?`<ruby>${esc(t)}<rt>${p}</rt></ruby>`:esc(t)};
+const pinl=it=>[S.ipa&&it.ipa?'/'+esc(it.ipa)+'/':'',S.tr&&it.r?esc(it.r):''].filter(Boolean).join(' · ');
+const IV=[0,4,24,72,168,504].map(h=>h*36e5);
+const due=i=>{const m=S.m[i.id]||0;return m>0&&Date.now()-(S.t[i.id]||0)>IV[Math.min(m,5)]};
+const weak=i=>S.er[i.id]||((S.m[i.id]||0)>0&&S.m[i.id]<3);
+const pct=k=>Math.round(100*W[k].items.filter(i=>(S.m[i.id]||0)>=3).length/W[k].items.length);
+const gavg=(k,g)=>{const it=W[k].items.filter(i=>i.g===g);return Math.round(20*it.reduce((a,i)=>a+Math.min(5,S.m[i.id]||0),0)/it.length)};
+const skd=(k,g)=>!!S.sk[k+':'+g];
+const pctN=k=>{const it=W[k].items.filter(i=>!skd(k,i.g));return it.length?Math.round(100*it.filter(i=>(S.m[i.id]||0)>=3).length/it.length):100};
+const wk=k=>{let b=-1,bv=1e9;W[k].groups.forEach((_,g)=>{if(skd(k,g))return;const v=gavg(k,g);if(v<bv){bv=v;b=g}});return b<0?0:b};
+const dd=()=>{const t=new Date().toDateString();if(S.day.d!==t)S.day={d:t,n:0};return S.day};
+const TITLES=['Newbie','Learner','Speaker','Chatter','Fluent','Native-ish','Pro','Legend'];
+const lvl=()=>(S.xp/150|0)+1;
+let G=null,curW=null,PAGE='h',LD=null;
+
+function hud(){const l=lvl();$('#lvt').textContent=`Lv ${l} · ${TITLES[Math.min(l-1,7)]}`;$('#lvx').textContent=`${S.xp%150}/150 XP`;$('#lvb').style.width=(S.xp%150)/1.5+'%';$('#stk').textContent=`🔥 ${S.streak}`;
+[['snd','🔊 Zvuk'],['ipb','/ɪ/ IPA'],['trb','🔤 Přepis']].forEach(([id,t])=>{const b=$('#'+id);b.textContent=t;b.classList.toggle('off',!S[id==='ipb'?'ipa':id==='trb'?'tr':'snd'])})}
+function tg(k){S[k]=!S[k];save();hud();refresh()}
+function refresh(){if(G&&!G.over&&!G.done)drawQ(true);else if(PAGE==='w')drawGrps();else if(PAGE==='s')sres();if(LD&&$('#det'))det(LD[0],LD[1],1)}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+const ttsOK=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+function speak(t,slow){if(!S.snd||!ttsOK())return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().filter(x=>/^en[-_]US/i.test(x.lang));u.lang='en-US';if(v.length)u.voice=v.find(x=>x.localService)||v[0];u.rate=slow?.55:.9;speechSynthesis.speak(u)}catch(e){}}
+const spk=(k,i,slow)=>speak(voice(W[k].items[i]),slow);
+function stopT(){if(G&&G.tm)clearInterval(G.tm);if(ttsOK())speechSynthesis.cancel()}
+
+/* ---------- domů ---------- */
+const PH=[['Fáze 1 · Výslovnost a základy',['abc','pron','basics']],['Fáze 2 · Slova a stavba vět',['gram','vocab','homo','syn']],['Fáze 3 · Mluvená angličtina',['contr','fluent','net','abbr']]];
+function home(){stopT();G=null;curW=null;LD=null;PAGE='h';
+const k0=ORD.find(k=>pctN(k)<70),d=dd().n,A=all(),nd=A.filter(due).length,nw=A.filter(weak).length,tot=A.length,kn=A.filter(i=>(S.m[i.id]||0)>=3).length,wip=A.filter(i=>{const m=S.m[i.id]||0;return m>0&&m<3}).length;
+const rc=S.rc.slice(-20),acc=rc.length>=8?rc.reduce((a,b)=>a+b,0)/rc.length:null,ap=acc===null?'':Math.round(acc*100);
+const R=[];
+if(nd)R.push([`🔁 Opakování: ${nd} položek`,`Proč: ${nd} položek už přeskočilo svůj čas opakování. Teď je oprášit je nejlevnější.`,`start('all','review')`]);
+if(nw)R.push([`🎯 Oprava chyb (${nw})`,`Proč: tyhle položky ti zatím nejdou nebo jsi je zkazil. Soustředěné kolo na chyby to srovná nejrychleji.`,`start('all','weak')`]);
+if(k0){const g=wk(k0),w=W[k0];
+if(acc!==null&&acc<.5)R.push(['Zpomal a zpevni základ',`Proč: z posledních ${rc.length} odpovědí jsi trefil ${ap} %. Hraj jednu malou skupinu dokola: ${w.groups[g]}.`,`sels['${k0}']=new Set([${g}]);start('${k0}')`]);
+else R.push([`${w.ic} Pokračuj: ${w.n}`,`Proč: zvládáš ${pctN(k0)} %, cíl je 70 %. Nejslabší část je ${w.groups[g]} (${gavg(k0,g)} %).`,`sels['${k0}']=new Set([${g}]);start('${k0}')`]);
+if(acc!==null&&acc>.9)R.push(['⏱ Zkus režim na čas',`Proč: posledních ${rc.length} odpovědí jsi trefil na ${ap} %. Čas tě přinutí odpovídat rychle.`,`start('${k0}','time')`])}
+else R.push(['🏆 Všechna témata nad 70 %',`Proč: máš splněno. Zkus režim na čas a dolaď slabé skupiny.`,`start('${ORD[rnd(ORD.length)]}','time')`]);
+if(S.snd&&ttsOK())R.push(['🎧 Poslech a diktát',`Proč: slovo, které umíš napsat, ještě nemusíš poznat po sluchu. Procvič ucho.`,`start('${k0&&!W[k0].syn?k0:'pron'}','listen')`]);
+const msg=(acc!==null&&acc<.5?'Poslední kola byla těžká. Vrátíme se o krok zpět a zpevníme základ. ':acc!==null&&acc>.9?'Poslední kola šla skvěle, můžeš přitvrdit. ':'Jde to dobře, drž tempo. ')+(d>=20?'Denní cíl máš hotový. ':`Do denního cíle ti zbývá ${20-d} odpovědí. `)+'Rady vycházejí z tvých posledních odpovědí, chyb, opakování a typů úloh.';
+$('#app').innerHTML=`<h1>Angličtina, jak se opravdu mluví.</h1><p class="sub">Hraj kola po deseti otázkách, sbírej XP a postupuj cestou od abecedy až po gonna a nvm. Ke každému slovu si nahoře zapneš zvuk, IPA i český přepis.</p>
+<div class="tools"><button class="pill big" onclick="exportSave()">💾 Exportovat postup</button><button class="pill big" onclick="document.getElementById('imf').click()">📂 Importovat postup</button><input type="file" id="imf" accept=".ndsave,.json,.txt,application/json" hidden onchange="imFile(this)"></div>
+<p class="note">Postup se ukládá jen v tomhle prohlížeči. Export (soubor .ndsave) ti ho zazálohuje nebo přenese jinam; import umí i starší zálohy.</p>
+<details class="bkd" id="bkd"><summary>Nejde to přes soubor? Použij kód</summary><textarea id="bk" placeholder="Sem vlož kód zálohy"></textarea><div class="tools"><button class="ghost" onclick="codeMake()">Vytvořit kód</button><button class="ghost" onclick="codeLoad()">Načíst kód</button></div></details>
+<div class="stats"><div class="stat"><b>${kn}</b> / ${tot}<span>položek už zvládáš</span></div><div class="stat"><b>${wip}</b> / ${tot}<span>rozpracováno</span></div><div class="stat"><span>🎯 Denní cíl: <b>${Math.min(d,20)}</b>/20</span><div class="bar" style="margin-top:10px"><i style="width:${Math.min(100,d*5)}%"></i></div></div></div>
+<button class="play wide" onclick="goRec()">⬇ Doporučené lekce</button>
+<h2>Tvoje cesta</h2>${PH.map(([t,ks])=>`<div class="ph">${t}</div>${ks.map(k=>{const w=W[k],sk=w.groups.every((_,g)=>S.sk[k+':'+g]);return`<div class="row ${k===k0?'cur':''}"><span class="ri">${w.ic}</span><span class="rt2"><span>${esc(w.n)} · ${pct(k)} %${S.best[k]?' · ⏱ '+S.best[k]:''}</span><span class="bar"><i style="width:${pct(k)}%"></i></span></span>${k===k0?`<button class="ghost" onclick="advance('${k}')">Jsem připravený, jdu dál</button>`:sk?`<button class="ghost" onclick="unadvance('${k}')">přeskočeno, vrátit</button>`:''}</div>`}).join('')}`).join('')}
+<h2 id="sensei">Trenér radí</h2><p class="sub">${esc(msg)}</p>${R.slice(0,5).map(r=>`<button class="sc" onclick="${r[2]}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></button>`).join('')}<h2>Témata</h2><div class="worlds">${ORD.map(k=>{const w=W[k];return`<button class="world" onclick="openW('${k}')"><div class="ic">${w.ic}</div><h3>${w.n}</h3><p>${esc(w.d)}</p><div class="bar"><i style="width:${pct(k)}%"></i></div><em>${pct(k)} % zvládnuto · ${w.items.length} položek${S.best[k]?' · rekord ⏱ '+S.best[k]:''}</em></button>`}).join('')}</div>`;hud()}
+function unadvance(k){W[k].groups.forEach((_,g)=>skipG(k,g,false,1));toast('Vráceno k učení');home()}
+function goRec(){document.getElementById('sensei').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{const c=document.querySelectorAll('.sc');c.forEach(x=>{x.classList.remove('hl');void x.offsetWidth;x.classList.add('hl')});setTimeout(()=>c.forEach(x=>x.classList.remove('hl')),2000)},650)}
+function advance(k){W[k].groups.forEach((_,g)=>skipG(k,g,true,1));toast('Posouvám tě dál v doporučeních. Postup se nemění.');home()}
+
+/* ---------- téma ---------- */
+function openW(k){stopT();curW=k;G=null;LD=null;PAGE='w';const w=W[k],nd=w.items.filter(due).length,nw=w.items.filter(weak).length,sk=w.groups.every((_,g)=>S.sk[k+':'+g]);
+$('#app').innerHTML=`<button class="ghost" onclick="home()">← Zpět</button><h1 style="margin-top:14px">${w.ic} ${w.n}</h1><p class="sub">${esc(w.d)}</p>${w.intro?`<details class="tip" open><summary>📖 Úvod pro úplné začátečníky</summary><div style="margin-top:8px;line-height:1.55">${w.intro}</div></details>`:''}
+<div class="tools"><button class="play" onclick="start('${k}')">▶ Hrát</button>${w.syn?'':`<button class="ghost" onclick="start('${k}','time')">⏱ Na čas</button><button class="ghost" onclick="start('${k}','listen')">🎧 Poslech</button>`}<button class="ghost" onclick="start('${k}','review')">🔁 Opakování (${nd})</button><button class="ghost" onclick="start('${k}','weak')">🎯 Slabá místa (${nw})</button><button class="ghost" onclick="skipW('${k}',${!sk})">${sk?'↩ Vrátit celé k učení':'✓ Celé už umím'}</button><button class="ghost" onclick="selAll(true)">Vybrat vše</button><button class="ghost" onclick="selAll(false)">Nic</button></div>
+<div class="det" id="det"><span class="sub" style="margin:0">Klikni na položku a uslyšíš ji.</span></div><div id="grps"></div>`;drawGrps()}
+const cell=(it,i)=>{const m=Math.min(5,S.m[it.id]||0);return W[it.k].gram?`<button class="cell m${m}" onclick="det('${it.k}',${i})"><b>${esc(it.q)}</b><small>${esc(it.a)} · ${esc(it.cz)}</small></button>`:`<button class="cell m${m}" onclick="det('${it.k}',${i})"><b>${dsp(it,it.q)}</b><small>${dsp(it,it.a)}</small></button>`};
+function drawGrps(){const k=curW,w=W[k];$('#grps').innerHTML=w.groups.map((n,gi)=>{const key=k+':'+gi,sk=!!S.sk[key];return`<section><div class="ghr"><button class="gh ${sels[k].has(gi)?'on':''}" onclick="togG(${gi})"><span class="chk">✓</span>${esc(n)}<small>${gavg(k,gi)} %</small></button><button class="ghost sk" onclick="skipG('${k}',${gi},${!sk})" title="Postup se nemění, jen ti to přestane doporučovat">${sk?'↩ Vrátit k učení':'✓ Už umím, dál'}</button></div>${w.tips[gi]?`<div class="tip">${w.gram?'📖':'💡'} ${esc(w.tips[gi])}</div>`:''}<div class="grid">${w.items.map((it,i)=>it.g===gi?cell(it,i):'').join('')}</div></section>`}).join('')}
+function togG(g){const s=sels[curW];s.has(g)?s.delete(g):s.add(g);drawGrps()}
+function selAll(on){sels[curW]=new Set(on?W[curW].groups.map((_,i)=>i):[]);drawGrps()}
+function det(k,i,quiet){const it=W[k].items[i];LD=[k,i];if(!quiet)speak(voice(it));
+const btn=`<button class="ghost" onclick="spk('${k}',${i})">🔊</button><button class="ghost" onclick="spk('${k}',${i},1)">🐢 pomalu</button>`;
+if(W[k].gram){$('#det').innerHTML=`<div class="big" style="font-size:1.3rem">${esc(it.q).replace('___','<u>'+esc(it.a)+'</u>')}</div><div>${esc(it.cz)}</div>${btn}`;return}
+$('#det').innerHTML=`<div class="big">${dsp(it,it.q)}</div><div>→ <b style="font-size:1.2rem">${dsp(it,it.a)}</b>${it.alt.filter(a=>a.ok).length?`<div class="sub" style="margin:4px 0 0">taky: ${it.alt.filter(a=>a.ok).map(a=>esc(a.w)).join(', ')}</div>`:''}</div>${btn}`}
+function srch(){stopT();G=null;curW=null;LD=null;PAGE='s';$('#app').innerHTML=`<button class="ghost" onclick="home()">← Zpět</button><h1 style="margin-top:14px">🔍 Hledání</h1><input id="sq" oninput="sres()" placeholder="Anglicky, česky, přepis nebo IPA…" autocomplete="off" aria-label="Hledat"><div class="det" id="det"><span class="sub" style="margin:0">Klikni na výsledek a uslyšíš ho.</span></div><div class="grid" id="sr"></div>`;$('#sq').focus();sres()}
+function sres(){const q=nz($('#sq').value.trim());let h='',n=0;if(!q){$('#sr').innerHTML='<p class="sub">Napiš slovo, třeba „thanks“, „nevím“ nebo „gonä“.</p>';return}
+ORD.forEach(k=>W[k].items.forEach((it,i)=>{if(n<60&&[it.q,it.a,it.r,it.ipa,it.cz||'',...it.alt.map(a=>a.w)].some(f=>nz(f).includes(q))){n++;h+=`<div>${cell(it,i)}<small style="color:var(--mute)">${W[k].ic} ${W[k].n}</small></div>`}}));
+$('#sr').innerHTML=h||'<p class="sub">Nic jsem nenašel.</p>'}
+
+/* ---------- kvíz ---------- */
+function start(k,mode){mode=mode||'std';const w=W[k];let pool;
+if(k==='all')pool=all().filter(mode==='review'?due:weak);
+else pool=mode==='weak'?w.items.filter(weak):mode==='review'?w.items.filter(due):w.items.filter(i=>sels[k].has(i.g));
+if(w&&w.syn&&(mode==='time'||mode==='listen'))return toast('Tady to nejde');
+if(mode==='listen'&&!ttsOK())return toast('Tenhle prohlížeč neumí přehrávat zvuk');
+if(pool.length<4)return toast(mode==='review'?'Teď není co opakovat 👍':mode==='weak'?'Žádná slabá místa 👍':'Vyber aspoň 4 položky');
+if(mode==='listen'&&!S.snd){S.snd=true;save();hud()}
+stopT();const tm=mode==='time';G={k,pool,mode,n:0,ans:0,ok:0,close:0,total:tm?1e9:(w&&w.syn?5:10),lives:tm?99:3,combo:0,xp:0,score:0,left:60,last:null,over:false,done:false};
+if(tm)G.tm=setInterval(tick,250);next()}
+const mult=()=>Math.min(5,1+Math.floor(G.combo/3));
+const hs=()=>`⏱ ${Math.max(0,Math.ceil(G.left))} s · ×${mult()} · ${G.score}`;
+function tick(){if(!G||G.over)return;G.left-=.25;const e=$('#tm');if(e)e.textContent=hs();const b=$('#tb');if(b)b.style.width=Math.max(0,G.left)/.6+'%';if(G.left<=0)end()}
+function pickItem(){let p=G.pool.length>1?G.pool.filter(i=>i!==G.last):G.pool;const wt=p.map(i=>6-(S.m[i.id]||0));let r=Math.random()*wt.reduce((a,b)=>a+b,0);for(let i=0;i<p.length;i++){r-=wt[i];if(r<=0)return p[i]}return p[0]}
+function mkQ(it){const w=W[it.k],tm=G.mode==='time';if(w.syn)return{it,kd:'syn'};
+const hear=ttsOK()&&S.snd;let ks;
+if(w.gram)ks=tm?['fillc']:['fill','fill','fill','fillc'];
+else if(tm)ks=['fwd','rev'].concat(hear?['listen']:[]);
+else{ks=['type','type','fwd','rev'];if(w.sp==='a')ks.push('fwdT','fwdT');if(hear)ks.push('dict','dict','listen')}
+if(G.mode==='listen')ks=w.gram?['dict']:['listen','dict'];
+const kd=ks[rnd(ks.length)];let P,C,f,pr,opts=[];
+if(kd==='fill'||kd==='fillc'){P=it.q;C=it.a;pr='Doplň chybějící slovo'}
+else if(kd==='dict'){P='🎧';C=w.gram?voice(it):face(it);pr='🎧 Poslouchej a napiš, co slyšíš'}
+else if(kd==='fwd'||kd==='fwdT'){P=it.q;C=it.a;f='a';pr=w.pf[0]+(kd==='fwdT'?' (napiš)':'')}
+else if(kd==='listen'){P='🔊';C=face(it);f=w.sp==='a'?'a':'q';pr='Co slyšíš?'}
+else{P=it.a;C=it.q;f='q';pr=(kd==='type'?'⌨️ Napiš: ':'')+w.pf[1]}
+if(kd==='fillc'){C=it.a.split(' / ')[0];const o=new Set([C]);it.opts.forEach(x=>o.add(x));for(const x of shuf(w.items.filter(x=>x.g===it.g)))if(o.size<4)o.add(x.a.split(' / ')[0]);for(const x of shuf(w.items))if(o.size<3)o.add(x.a.split(' / ')[0]);opts=shuf([...o])}
+else if(kd==='fwd'||kd==='rev'||kd==='listen'){const ds=shuf(w.items.filter(x=>x!==it&&x[f]!==C&&!(f==='q'&&it.alt.some(a=>norm(a.w)===norm(x.q))))).sort((a,b)=>(a.g===it.g?0:1)-(b.g===it.g?0:1));const seen=new Set([C]);for(const d of ds){if(!seen.has(d[f])){seen.add(d[f]);opts.push(d[f])}if(opts.length>=3)break}opts=shuf([...opts,C])}
+return{it,kd,P,C,pr,opts}}
+function next(){if(!G||G.over)return;if(G.mode==='time'?G.left<=0:(G.n>=G.total||G.lives<=0))return end();const it=pickItem();G.last=it;G.n++;G.q=mkQ(it);G.done=false;drawQ()}
+function drawQ(keep){const q=G.q;if(q.kd==='syn')return drawSyn(keep);const it=q.it,tm=G.mode==='time',w=W[it.k],typed=['type','fwdT','dict','fill'].includes(q.kd),aud=q.kd==='listen'||q.kd==='dict',sp=!w.gram&&q.P===face(it)&&!aud;
+const big=aud?`<button class="qbig" onclick="speak(voice(G.q.it))" aria-label="Přehrát">🔊</button><button class="ghost" onclick="speak(voice(G.q.it),1)">🐢 pomalu</button>`:w.gram?`<div class="qbig" style="font-size:clamp(1.4rem,5vw,2.2rem)">${esc(q.P).replace('___','<u>&emsp;&emsp;&emsp;</u>')}</div><div class="sub" style="color:#5b5a6e;margin:0 auto 8px">${esc(it.cz)}</div>`:`<div class="qbig">${sp?dsp(it,q.P,q.C):esc(q.P)}</div>${sp?`<button class="ghost" onclick="speak(voice(G.q.it))">🔊</button>`:''}`;
+$('#app').innerHTML=`<div class="hud"><button class="ghost" onclick="stopT();${G.k==='all'?'home()':`openW('${G.k}')`}">✕</button><div class="bar"><i id="tb" style="width:${tm?Math.max(0,G.left)/.6:100*(G.n-1)/G.total}%"></i></div>${tm?`<div class="pill" id="tm">${hs()}</div>`:`<div class="hearts">${'♥'.repeat(G.lives)}<span style="opacity:.25">${'♥'.repeat(3-G.lives)}</span></div><div class="pill">×${G.combo}</div>`}</div>
+<div class="qcard"><div class="pr">${esc(q.pr)}${tm?'':` (${G.n}/${G.total})`}</div>${big}${typed?`<div><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Odpověď"><button class="ghost ap" onmousedown="event.preventDefault()" onclick="apos()" title="Vložit apostrof">'</button><button class="play" onclick="pickT()">OK</button></div>`:`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" onclick="pick(${i})">${esc(o)}</button>`).join('')}</div>`}<div class="fb" id="fb"></div></div>`;
+const ti=$('#ti');if(ti){ti.focus();ti.addEventListener('keydown',e=>{if(e.key==='Enter')pickT()})}
+if(!keep&&(aud||sp))setTimeout(()=>speak(voice(it)),250)}
+function pick(i){if(G.done)return;const q=G.q;document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.C)b.classList.add('ok');else if(j===i)b.classList.add('bad')});fin(q.opts[i]===q.C?'ok':'bad')}
+function pickT(){if(G.done)return;const el=$('#ti'),v=el.value.trim();if(!v)return;el.disabled=true;const r=chk(v,G.q);fin(r.r,r.n)}
+function fin(res,note){G.done=true;const it=G.q.it,w=W[it.k],tm=G.mode==='time',m=S.m[it.id]||0,l0=lvl();G.ans++;dd().n++;
+if(res==='ok'){const mu=tm?mult():1;S.m[it.id]=Math.min(5,m+1);S.t[it.id]=Date.now();delete S.er[it.id];G.ok++;G.combo++;const x=tm?5*mu:10+Math.min(G.combo,5)*2;G.xp+=x;S.xp+=x;if(tm)G.score+=10*mu;S.rc.push(1);if(G.combo===3)toast('🔥 Combo!')}
+else if(res==='bad'){S.m[it.id]=Math.max(0,m-1);S.er[it.id]=1;G.combo=0;S.rc.push(0);if(tm)G.left-=3;else G.lives--}
+else{G.close++;S.t[it.id]=Date.now()}
+S.rc=S.rc.slice(-20);save();hud();if(lvl()>l0)toast('⬆ Level '+lvl()+'!');speak(voice(it));
+const fb=$('#fb');fb.className='fb '+(res==='ok'?'g':res==='bad'?'b':'c');
+const line=w.gram?`${esc(voice(it))} · ${esc(it.cz)}`:`${esc(it.q)} = ${esc(it.a)}${pinl(it)?` · <span class="ro">${pinl(it)}</span>`:''}`;
+fb.innerHTML=`${note||(res==='ok'?'✓ Správně!':'✗ Správně: <b>'+esc(G.q.C)+'</b>')}<br>${line}${res==='bad'&&w.gram&&w.tips[it.g]?`<br><span style="color:#5b5a6e">📖 ${esc(w.tips[it.g])}</span>`:''}${tm?'':`<br><button class="play next" id="nx" onclick="next()">${G.n>=G.total||G.lives<=0?'Výsledek':'Další →'}</button>`}`;
+const nx=$('#nx');if(nx)nx.focus();
+if(tm){const t=it;setTimeout(()=>{if(G&&!G.over&&G.q.it===t)next()},res==='ok'?650:1600)}}
+function end(){if(!G||G.over)return;G.over=true;clearInterval(G.tm);const t=new Date().toDateString();
+if(S.last!==t){S.streak=S.last===new Date(Date.now()-864e5).toDateString()?S.streak+1:1;S.last=t}
+const tm=G.mode==='time',bonus=!tm&&G.ans>=G.total&&G.ok>=G.total?20:0;S.xp+=bonus;G.xp+=bonus;
+let rec='';if(tm&&G.score>(S.best[G.k]||0)){S.best[G.k]=G.score;rec=' 🏅 Nový rekord!'}
+save();hud();const acc=G.ans?G.ok/G.ans:0;
+const adv=G.ans>=5?(acc<.5?'Šlo to hůř. Dej si pauzu, zkus 🎧 Poslech nebo se vrať k Opakování.':acc>=.9&&!tm?'Skvělé! Zkus ⏱ režim na čas.':''):'';
+$('#app').innerHTML=`<div class="sum"><div class="big">${tm?G.score+' b.':G.ok+'/'+G.ans}</div><p class="sub" style="margin:8px auto">${tm?'Čas vypršel.':G.lives<=0?'Došly ti životy, ale tak se člověk učí.':'Kolo hotovo!'}${rec} +${G.xp} XP${bonus?' (bonus za bezchybné kolo)':''}${G.close?` · ${G.close}× „dost blízko“ bez trestu`:''}</p>${adv?`<div class="tip">${adv}</div>`:''}<div class="tools" style="justify-content:center"><button class="play" onclick="start('${G.k}','${G.mode}')">Znovu</button><button class="ghost" onclick="${G.k==='all'?'home()':`openW('${G.k}')`}">Zpět</button></div></div>`}
+const lc=s=>String(s).toLowerCase().replace(/[’`´]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const sa=s=>s.replace(/^(a|an|the|to) (?=\S)/,'');
+function aposNote(c){const t=((c.match(/\S*'\S*/)||[''])[0]).replace(/[^A-Za-z']/g,'');let r='nahrazuje vynechané písmeno';
+if(/n't$/i.test(t))r=`zkracuje „not“ (vynechané „o“: do not → don't)`;
+else if(/'m$/i.test(t))r=`zkracuje „am“ (I am → I'm)`;
+else if(/'re$/i.test(t))r=`zkracuje „are“ (you are → you're)`;
+else if(/'s$/i.test(t))r=`zkracuje „is“ (it is → it's) nebo značí přivlastnění (Tom's book)`;
+else if(/'ll$/i.test(t))r=`zkracuje „will“ (we will → we'll)`;
+else if(/'ve$/i.test(t))r=`zkracuje „have“ (they have → they've)`;
+else if(/'d$/i.test(t))r=`zkracuje „would“ nebo „had“ (I would → I'd)`;
+else if(/[a-z]'$/i.test(t))r=`nahrazuje vynechané „g“ nebo jiné písmeno na konci (doing → doin')`;
+else if(/^'/.test(t))r=`nahrazuje vynechané písmena na začátku (because → 'cause)`;
+return `✓ Správně, jen pozor na apostrof: píše se <b>${esc(c)}</b>. Apostrof tam je, protože ${r}.`}
+function chk(v,q){const it=q.it,w=W[it.k],V=sa(lc(v)),Vn=V.replace(/'/g,'');
+for(const c of q.C.split(' / ')){const L=sa(lc(c));if(V===L)return{r:'ok'};
+if(Vn===L.replace(/'/g,'')){const miss=L.includes("'")&&!V.includes("'");
+if(w.gram&&(!miss||w.items.some(x=>x.g===it.g&&x!==it&&lc(x.a)===V)))continue;
+return miss?{r:'ok',n:aposNote(c)}:{r:'ok'}}}
+if(q.kd==='type'||q.kd==='fill'){const a=it.alt.find(a=>sa(lc(a.w)).replace(/'/g,'')===Vn);
+if(a&&a.ok)return{r:'ok',n:`Myšleno bylo <b>${esc(q.C)}</b>, ale tvoje odpověď „${esc(v)}“ je taky správně.`};
+if(a)return{r:'close',n:`Dost blízko! „${esc(a.w)}“ znamená ${esc(a.m)}. Správně je <b>${esc(q.C)}</b>.`}}
+return{r:'bad'}}
+function apos(){const el=document.getElementById('ti');if(!el||el.disabled)return;if(document.activeElement===el){el.setRangeText("'",el.selectionStart,el.selectionEnd,'end')}else{el.value+="'";el.setSelectionRange(el.value.length,el.value.length)}el.focus()}
+function skipG(k,g,on,nd){const key=k+':'+g;if(on===!!S.sk[key])return;if(on)S.sk[key]=1;else delete S.sk[key];save();if(!nd)drawGrps()}
+function skipW(k,on){W[k].groups.forEach((_,g)=>skipG(k,g,on,1));toast(on?'Přeskočeno v doporučeních. Postup se nemění.':'Vráceno k učení');openW(k)}
+function drawSyn(keep){const q=G.q,it=q.it;if(!G.syn||G.syn.id!==it.id)G.syn={id:it.id,f:[],c:[],u:[]};const s=G.syn,tot=it.alt.filter(a=>a.ok).length,d=G.done;
+const chips=[...s.f.map(x=>`<span class="chip g">✓ ${esc(x.w)}</span>`),...s.c.map(x=>`<span class="chip c">≈ ${esc(x.w)} = ${esc(x.m)}</span>`),...s.u.map(x=>`<span class="chip u">? ${esc(x.w)}</span>`)].join('');
+$('#app').innerHTML=`<div class="hud"><button class="ghost" onclick="stopT();openW('${G.k}')">✕</button><div class="bar"><i style="width:${100*(G.n-1)/G.total}%"></i></div><div class="pill">${s.f.length} z ${tot}</div></div>
+<div class="qcard"><div class="pr">Synonyma (${G.n}/${G.total}): napiš co nejvíc slov, která znamenají to samé nebo hodně podobné</div><div class="qbig">${dsp(it,it.q)}</div><div class="sub" style="color:#5b5a6e;margin:0 auto 8px">${esc(it.a)}</div><div>${chips||'<span class="sub" style="color:#5b5a6e">Zatím nic. Zkus aspoň 3.</span>'}</div>${d?'':`<div><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Synonymum"><button class="ghost ap" onmousedown="event.preventDefault()" onclick="apos()" title="Vložit apostrof">'</button><button class="play" onclick="synAdd()">Přidat</button><button class="ghost" onclick="synDone()">Hotovo</button></div>`}<div class="fb ${d?'g':''}" id="fb">${d?G.synfb:''}</div></div>`;
+const ti=$('#ti');if(ti){ti.focus();ti.addEventListener('keydown',e=>{if(e.key==='Enter')synAdd()})}
+if(!keep)setTimeout(()=>speak(it.q),250)}
+function synAdd(){const el=$('#ti');if(!el||G.done)return;const v=el.value.trim();if(!v)return;const it=G.q.it,s=G.syn,L=lc(v);
+if(L===lc(it.q))return toast('To je zadané slovo 🙂');
+if([...s.f,...s.c,...s.u].some(x=>x.w===L))return toast('To už tam máš');
+const a=it.alt.find(a=>lc(a.w)===L);if(a&&a.ok)s.f.push({w:L});else if(a)s.c.push({w:L,m:a.m});else s.u.push({w:L});drawSyn(true)}
+function synDone(){if(G.done)return;const it=G.q.it,s=G.syn,tot=it.alt.filter(a=>a.ok).length,f=s.f.length,m=S.m[it.id]||0,l0=lvl();G.done=true;G.ans++;dd().n++;
+const res=f>=Math.min(3,tot)?'ok':f===0?'bad':'close';
+if(res==='ok'){S.m[it.id]=Math.min(5,m+1);S.t[it.id]=Date.now();delete S.er[it.id];G.ok++;S.rc.push(1)}else if(res==='bad'){S.m[it.id]=Math.max(0,m-1);S.er[it.id]=1;S.rc.push(0)}else G.close++;
+const x=5*f+(res==='ok'?10:0);G.xp+=x;S.xp+=x;S.rc=S.rc.slice(-20);save();hud();if(lvl()>l0)toast('⬆ Level '+lvl()+'!');speak(it.q);
+const miss=it.alt.filter(a=>a.ok&&!s.f.some(y=>y.w===lc(a.w))).map(a=>esc(a.w));
+G.synfb=`${res==='ok'?'✓ Skvěle!':res==='bad'?'Zatím nic z mého seznamu.':'Dobrý začátek!'} Našel jsi ${f} z ${tot}.${s.u.length?' Slova s „?“ nemám v seznamu, ale nemusí být špatně.':''}${miss.length?`<br>Ještě mohlo být: <b>${miss.join(', ')}</b>`:''}<br><button class="play next" id="nx" onclick="next()">${G.n>=G.total?'Výsledek':'Další →'}</button>`;
+drawSyn(true);const nx=$('#nx');if(nx)nx.focus()}
+const SAVE_V=2;
+const prog=()=>({xp:S.xp,streak:S.streak,last:S.last,m:S.m,er:S.er,t:S.t,best:S.best,rc:S.rc,day:S.day,sk:S.sk});
+function normSave(o){if(!o||typeof o!=='object')return null;let v=o.v||1;if(o.app&&o.data&&typeof o.data==='object'){v=o.v||2;o=o.data}
+if(!o.m||typeof o.m!=='object'||Array.isArray(o.m))return null;
+const num=(x,a,b)=>Math.max(a,Math.min(b,Math.round(+x)||0)),obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+const m={},er={},t={},best={},sk={};
+for(const id in obj(o.m))if(id.length<200){const n=num(o.m[id],0,5);if(n>0)m[id]=n}
+for(const id in obj(o.er))if(o.er[id]&&id.length<200)er[id]=1;
+for(const id in obj(o.t)){const n=+o.t[id];if(n>0&&isFinite(n))t[id]=n}
+for(const k in obj(o.best)){const n=+o.best[k];if(n>0&&isFinite(n))best[k]=n}
+for(const k in obj(o.sk)){const p=o.sk[k];if(p&&typeof p==='object'){for(const id in p)if(m[id]===4){const n=num(p[id],0,5);if(n>0)m[id]=n;else delete m[id]}sk[k]=1}else if(p)sk[k]=1}
+const day=obj(o.day);
+return{xp:Math.max(0,+o.xp||0),streak:num(o.streak,0,99999),last:typeof o.last==='string'?o.last:'',m,er,t,best,sk,rc:(Array.isArray(o.rc)?o.rc:[]).map(x=>x?1:0).slice(-20),day:{d:typeof day.d==='string'?day.d:'',n:num(day.n,0,99999)},_v:v}}
+function parseSave(tx){tx=String(tx||'').replace(/^\uFEFF/,'').trim();let o=null;try{o=JSON.parse(tx)}catch(e){try{o=JSON.parse(decodeURIComponent(escape(atob(tx.replace(/\s/g,'')))))}catch(e2){}}return normSave(o)}
+function mergeSave(b){const m={...S.m},t={...S.t},er={...S.er};
+for(const id in b.m){const mb=b.m[id],ma=m[id]||0;if(mb>ma||(mb===ma&&(b.t[id]||0)>(t[id]||0))){m[id]=mb;if(b.t[id])t[id]=b.t[id];if(b.er[id])er[id]=1;else delete er[id]}}
+const lb=Date.parse(b.last)||0,la=Date.parse(S.last)||0;
+S.m=m;S.t=t;S.er=er;S.xp=Math.max(S.xp,b.xp);if(lb>la){S.last=b.last;S.streak=b.streak}else if(lb===la)S.streak=Math.max(S.streak,b.streak);
+for(const k in b.best)S.best[k]=Math.max(S.best[k]||0,b.best[k]);for(const k in b.sk)S.sk[k]=1}
+function replaceSave(b){S.xp=b.xp;S.streak=b.streak;S.last=b.last;S.m=b.m;S.er=b.er;S.t=b.t;S.best=b.best;S.rc=b.rc;S.day=b.day;S.sk=b.sk}
+function modal(h){closeM();const d=document.createElement('div');d.className='modal';d.id='md';d.innerHTML=`<div class="mbox" role="dialog" aria-modal="true">${h}</div>`;document.body.appendChild(d)}
+function closeM(){const d=document.getElementById('md');if(d)d.remove()}
+let PEND=null;
+function askImport(b){PEND=b;modal(`<h3>Importovat postup</h3><p>V souboru je ${Object.keys(b.m).length} rozpracovaných položek a ${b.xp} XP${b._v>SAVE_V?' (je z novější verze, načtu, co umím)':''}.</p><p><b>Sloučit</b> = sloučit s tvým postupem (u každé položky se vezme lepší výsledek).<br><b>Nahradit</b> = nahradit celý postup importovaným.</p><div class="mb"><button class="play" onclick="doImp('m')">Sloučit</button><button class="ghost" onclick="doImp('r')">Nahradit</button><button class="ghost" onclick="closeM()">Zrušit</button></div>`)}
+function doImp(how){const b=PEND;closeM();PEND=null;if(!b)return;if(how==='m')mergeSave(b);else replaceSave(b);save();hud();toast(how==='m'?'Postup sloučen':'Postup nahrazen');home()}
+function imFile(inp){const f=inp.files&&inp.files[0];inp.value='';if(!f)return;if(f.size>5e6)return toast('Soubor je příliš velký');const r=new FileReader();r.onload=()=>{const b=parseSave(r.result);b?askImport(b):toast('Tohle není platný soubor s postupem')};r.onerror=()=>toast('Soubor se nepodařilo přečíst');r.readAsText(f)}
+const saveText=()=>JSON.stringify({app:'english-practice',v:SAVE_V,exported:new Date().toISOString(),data:prog()});
+function openCode(){const d=document.getElementById('bkd');if(d)d.open=true}
+async function exportSave(){const ds=new Date().toISOString().slice(0,10),text=saveText(),inArt=!!(window.claude&&typeof claude.use==='function');let dl=null;
+try{if(inArt)dl=await claude.use('downloads')}catch(e){}
+if(dl){try{await dl.save({filename:`english-practice-${ds}.ndsave.json`,data:text});toast('Postup uložen');return}catch(e){if(e&&e.code==='declined')return;toast('Stažení tady nejde, použij kód níže');openCode();return}}
+if(inArt){toast('Stažení tady nejde, použij kód níže');openCode();return}
+try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'}));a.download=`english-practice-${ds}.ndsave`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){toast('Stažení se nepovedlo, použij kód níže');openCode()}}
+function codeMake(){const t=document.getElementById('bk');t.value=saveText();t.select();try{navigator.clipboard.writeText(t.value)}catch(e){}}
+function codeLoad(){const b=parseSave(document.getElementById('bk').value);b?askImport(b):toast('Neplatný kód')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+hud();home();
+</script></body></html>
